@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI逻辑跟踪（每日更新）</title>
+  <meta name="claude:search" content="中文买方研究跟踪页（每日更新），跟踪 AI 基建周期：利率与信用、融资成本、云厂资本开支、存储与 CoWoS 供需、算力租金与 Token 价格。读者可展开四步传导链、悬停查看六张内联 SVG 图表、筛选搜索高频指标表并复制 CSV。暖米白纸质研报风格，类似券商行业跟踪周报或宏观仪表盘。">
+  <style>
+    /* =========================================================
+       100% 复刻 81.5 暖米白纸质研报母版视觉体系
+       纯离线单文件 · 零外部 CDN / 字体 / 图表库依赖
+       ========================================================= */
+    :root {
+      --bg: #f7f6f2;
+      --panel: #ffffff;
+      --border: #e5e2d9;
+      --border-soft: #efece4;
+      --parchment: #f4f1e8;
+      --thead: #f3f1ea;
+
+      --ink: #1a1917;
+      --muted: #6b6860;
+
+      --bad: #b83227;
+      --bad-bg: #fdf2f1;
+      --bad-bd: #f2ccc8;
+
+      --warn: #a6600b;
+      --warn-bg: #fef8ec;
+      --warn-bd: #f0dcad;
+
+      --ok: #1d6f52;
+      --ok-bg: #eef9f4;
+      --ok-bd: #bfe5d4;
+
+      --neu: #2b547e;
+      --neu-bg: #eff5fb;
+      --neu-bd: #c4d9ed;
+
+      --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(26, 25, 23, 0.04);
+      --shadow-pop: 0 8px 24px rgba(26, 25, 23, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.65 var(--sans);
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 640px) { .wrap { padding: 0 12px; } }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================
+       顶部吸顶 Header 与操作栏
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(247, 246, 242, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .topbar-inner { padding: 8px 12px; } }
+
+    .brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .ver-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--neu-bg);
+      color: var(--neu);
+      border: 1px solid var(--neu-bd);
+    }
+    .meta-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font: 12.5px/1.3 var(--sans);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: #bfb9aa; background: #faf9f5; }
+    .btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .btn.burn-btn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .btn.burn-btn:hover { background: #fcefd4; }
+
+    /* 快速锚点导航条 */
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 12px 0 4px;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .qnav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: 12.5px/1.3 var(--sans);
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .qnav-btn:hover { background: #eae6dc; color: var(--ink); }
+
+    /* =========================================================
+       核心结论横幅 & 5 张紧凑 KPI 卡片
+       ========================================================= */
+    .verdict-banner {
+      margin: 12px 0 16px;
+      padding: 13px 16px;
+      background: var(--parchment);
+      border: 1px solid #dfd8c8;
+      border-left: 3px solid #9c8c72;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #2c2a26;
+    }
+    .verdict-banner strong { color: var(--ink); }
+
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 1120px) {
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .grid-5, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .kpi-card {
+      border-top: 3px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-card.tone-bad { border-top-color: var(--bad); }
+    .kpi-card.tone-warn { border-top-color: var(--warn); }
+    .kpi-card.tone-ok { border-top-color: var(--ok); }
+    .kpi-label { font-size: 11.8px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .kpi-val {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .kpi-val.tone-bad { color: var(--bad); }
+    .kpi-val.tone-warn { color: var(--warn); }
+    .kpi-val.tone-ok { color: var(--ok); }
+
+    /* =========================================================
+       语义胶囊与章节标题
+       ========================================================= */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .pill-bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-bd); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-bd); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+    .pill-neu { background: var(--neu-bg); color: var(--neu); border-color: var(--neu-bd); }
+
+    section { margin-top: 30px; scroll-margin-top: 76px; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sec-note { font-size: 12.2px; color: var(--muted); }
+
+    /* =========================================================
+       一、四步传导链
+       ========================================================= */
+    .flow-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .flow-arrow { color: var(--muted); font-weight: 400; }
+
+    .step-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-card.tone-bad { border-top-color: var(--bad); }
+    .step-card.tone-warn { border-top-color: var(--warn); }
+    .step-card.tone-ok { border-top-color: var(--ok); }
+    .step-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 13px 14px 10px;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+    }
+    .step-head:hover { background: #faf9f5; }
+    .step-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .step-title { font-family: var(--serif); font-weight: 700; font-size: 15px; color: var(--ink); }
+    .step-summary { margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.55; }
+    .step-toggle { display: inline-block; margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--neu); }
+    .step-body {
+      display: none;
+      padding: 10px 14px 13px;
+      border-top: 1px dashed var(--border-soft);
+      background: #faf9f6;
+      font-size: 12.6px;
+      color: #36342f;
+      line-height: 1.65;
+    }
+    .step-card.open .step-body { display: block; }
+    .sum-lead { color: var(--bad); font-weight: 700; }
+    .ev-head { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .ev { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .ev:last-child { border-bottom: none; padding-bottom: 0; }
+    .ev-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .ev-dim { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .ev-ind { font-weight: 600; color: var(--ink); font-size: 12.6px; line-height: 1.45; }
+    .ev-val { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 3px 0; font-variant-numeric: tabular-nums; }
+    .ev-val b { color: var(--ink); }
+    .ev-read { font-size: 12.3px; color: #36342f; line-height: 1.55; }
+
+    /* =========================================================
+       二、核心量化图区 (2A–2F)
+       ========================================================= */
+    .chart-card { display: flex; flex-direction: column; }
+    .chart-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .chart-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .chart-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .chart-scroll { width: 100%; overflow-x: auto; flex: 1; }
+    .chart-foot {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .chart-foot strong { color: var(--ink); }
+
+    .seg-tabs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font: 11.5px/1.3 var(--sans);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    /* Tooltip */
+    .chart-tip {
+      position: fixed;
+      z-index: 300;
+      pointer-events: none;
+      background: #faf8f2;
+      border: 1px solid #cfc8b8;
+      border-radius: 8px;
+      box-shadow: var(--shadow-pop);
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 270px;
+      display: none;
+    }
+
+    /* =========================================================
+       三、四组核心矛盾
+       ========================================================= */
+    .contra-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .contra-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .contra-title { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); }
+    .contra-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 600px) { .contra-cols { grid-template-columns: 1fr; } }
+    .contra-box { padding: 9px 11px; border-radius: 6px; font-size: 12.5px; line-height: 1.6; }
+    .contra-box.bull { background: var(--ok-bg); border-left: 3px solid var(--ok); color: #193b2e; }
+    .contra-box.bear { background: var(--bad-bg); border-left: 3px solid var(--bad); color: #4d1b17; }
+    .contra-box strong { display: block; font-size: 12px; margin-bottom: 3px; }
+    .contra-anchor {
+      background: var(--parchment);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12.3px;
+      color: #36342f;
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       四、基本面检验时间表 & 阅后即焚
+       ========================================================= */
+    .sec4-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 960px) { .sec4-grid { grid-template-columns: 1fr; } }
+
+    .tl-group { margin-bottom: 12px; }
+    .tl-group:last-child { margin-bottom: 0; }
+    .tl-group-title {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--neu);
+      margin-bottom: 7px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .tl-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12.8px;
+    }
+    .tl-row:last-child { border-bottom: none; }
+    .tl-date { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .tl-text { flex: 1; color: #36342f; line-height: 1.55; }
+
+    .burn-card {
+      background: #f9f7f1;
+      border: 1.5px dashed #b9ad97;
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .burn-card.hidden { display: none; }
+    .burn-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #d8ceb8;
+    }
+    .burn-title { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--warn); }
+    .burn-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      font-size: 12.6px;
+      color: #36342f;
+      line-height: 1.6;
+    }
+    .burn-item:last-child { margin-bottom: 0; }
+    .burn-item strong { display: block; color: var(--ink); margin-bottom: 3px; font-family: var(--serif); }
+    .burn-placeholder {
+      display: none;
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: #faf9f5;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    /* =========================================================
+       五 & 六、表格与高频指标明细库
+       ========================================================= */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width: 900px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; line-height: 1.55; }
+    th { background: var(--thead); font-weight: 600; color: var(--muted); white-space: nowrap; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fbfaf6; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search-box {
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font: 12.8px/1.3 var(--sans);
+      background: var(--panel);
+      color: var(--ink);
+      min-width: 220px;
+      flex: 1 1 220px;
+      max-width: 300px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--neu); }
+
+    /* =========================================================
+       七、未来关键催化与验证日历
+       ========================================================= */
+    .cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 1120px) { .cal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .cal-grid { grid-template-columns: 1fr; } }
+    .cal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--neu);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cal-card.prio-top { border-top-color: var(--bad); }
+    .cal-card.prio-hi { border-top-color: var(--warn); }
+    .cal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .cal-date { font-family: var(--mono); font-size: 11.8px; font-weight: 700; color: var(--ink); }
+    .cal-title { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+    .cal-body { font-size: 12.3px; color: var(--muted); line-height: 1.58; }
+
+    /* Toast & Footer */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+
+    footer {
+      margin-top: 38px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部吸顶 Header 与操作栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-row">
+          <span class="brand-title">AI 逻辑跟踪表</span>
+          <span class="ver-badge">v82.5</span>
+        </div>
+        <div class="meta-line">更新时间：2026-12-19 中午 | 覆盖水位：404K 12:10 · 美股 12/18 收盘 | 纯离线买方底稿</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn" id="btn-chain-all">全部收起传导链</button>
+        <button type="button" class="btn burn-btn" id="btn-burn-top">阅后即焚：隐藏筹码栏</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 快速章节锚点 -->
+    <nav class="quick-nav" aria-label="章节快速导航">
+      <button type="button" class="qnav-btn" data-target="sec-1">一、四步传导链</button>
+      <button type="button" class="qnav-btn" data-target="sec-2">二、核心量化图区 (2A–2F)</button>
+      <button type="button" class="qnav-btn" data-target="sec-3">三、四组核心矛盾</button>
+      <button type="button" class="qnav-btn" data-target="sec-4">四、检验时间表 &amp; 阅后即焚</button>
+      <button type="button" class="qnav-btn" data-target="sec-5">五、五家大厂对照表</button>
+      <button type="button" class="qnav-btn" data-target="sec-6">六、高频指标明细库</button>
+      <button type="button" class="qnav-btn" data-target="sec-7">七、未来关键催化日历</button>
+    </nav>
+
+    <!-- 核心结论横幅 -->
+    <div class="verdict-banner">
+      <strong>核心结论：</strong>股债继续背离：本周标普 +3.3% 至 7,301 主要靠负 Gamma 与空头回补，债市却定价更多加息——10Y 收 <strong>4.98%</strong>、3M/2Y 加息溢价扩至 <strong>42bp</strong>，日央行加息至 1995 年来最高并暗示 3 月再加。信用端市场利差边际修复（甲骨文 5Y CDS 降至 <strong>349bp</strong>、高收益债利差 12/17 单日收窄 33bp 为年内最大，但年内仍走阔 80bp），但欧央行口径 AI 公司表外承诺约 <strong>$4.8 万亿</strong>、为去年三倍以上，英伟达 10-Q 披露为合作方兜底最高 <strong>$1,180 亿</strong>、Nscale 因融资未落地停工 8GW 园区，“钱变少”的风险正从信用市场转向供应商资产负债表。产业端“2027 强、2028 弱”继续强化：JPM 测算 27/28 年 HBM 缺口 17%/12%，但伯恩斯坦预计美光 FY28 营收下滑、LightCounting 预计光模块增速 2028 降至 20%；GPU 租金 7 日走平（B200 $7.54，-1.8%）、Token 均价回落至 <strong>$0.9453</strong>，近端需求高位企稳而非加速。监管端由立法与规则草案转入执法：BIS 实体清单新增 <strong>47 个</strong>实体当日生效（东南亚云服务与转运商为主），列名理由写明向远程用户大规模提供算力与“超级智能”研发。
+    </div>
+
+    <!-- 5 张紧凑 KPI 卡片行 -->
+    <div class="grid-5" id="kpi-grid"></div>
+
+    <!-- 一、四步传导链 -->
+    <section id="sec-1">
+      <div class="sec-head">
+        <h2>一、四步传导链</h2>
+        <span class="sec-note">明细按「前值 → 现值」列边际变化 · 红=对 AI 基建周期不利 · 绿=有利 · 黄=分化/持平/待验证</span>
+      </div>
+      <div class="flow-bar">
+        <span>① 钱变贵（高警报）</span>
+        <span class="flow-arrow">→</span>
+        <span>② 钱变少（警戒）</span>
+        <span class="flow-arrow">→</span>
+        <span>③ 项目推迟/被砍与瓶颈（分化）</span>
+        <span class="flow-arrow">→</span>
+        <span>④ 订单、价格与需求（韧性与 2028 重估并存）</span>
+      </div>
+      <div class="grid-4" id="chain-grid"></div>
+    </section>
+
+    <!-- 二、核心量化图区（2×3 网格，2A–2F） -->
+    <section id="sec-2">
+      <div class="sec-head">
+        <h2>二、核心量化图区（2A – 2F）</h2>
+        <span class="sec-note">纯原生内联 SVG · 悬停或点击节点/柱体查看精确数值</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- 2A. 五年期 CDS 走势 -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title">2A. 五年期 CDS 走势（2026-01 至 12-15 · bp）</div>
+          </div>
+          <div class="chart-sub">软银 598bp (+109%) ｜ 甲骨文峰值 400bp → 376bp（12/15）→ <strong>349bp</strong>（12/18 当周，跌破 370 修复线）｜ 大厂 IG 锚 46–58bp</div>
+          <div class="chart-scroll" id="chart-2a"></div>
+          <div class="chart-foot">
+            <strong>附注：</strong>甲骨文 5Y CDS 已成为全市场对冲行业 AI 风险的首选工具，利差包含对冲资金流溢价；300bp 虚线为高危警戒锚。
+          </div>
+        </div>
+
+        <!-- 2B. AI 融资成本阶梯图 -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title">2B. AI 融资成本阶梯图（12/16 BondTerminal 实盘）</div>
+            <div class="seg-tabs" id="tabs-2b">
+              <button type="button" class="seg-btn active" data-mode="ytm">到期收益率 YTM%</button>
+              <button type="button" class="seg-btn" data-mode="g">G 利差 bp</button>
+            </div>
+          </div>
+          <div class="chart-sub" id="sub-2b">竖向虚线：8.5% 大厂传染线 ｜ 13.0% 跨层传染线（基准 10Y 美债 4.98%）</div>
+          <div class="chart-scroll" id="chart-2b"></div>
+          <div class="chart-foot">
+            <strong>止血信号：</strong>CoreWeave 无担保 '31 较 12/15 峰值 1,213bp 收窄至 <strong>1,160bp</strong>；英伟达租户 TRACTD 破 12.02%，大厂兜底锚稳固。
+          </div>
+        </div>
+
+        <!-- 2C. 大厂核心玩家资本开支 -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title">2C. 大厂核心玩家资本开支（2026E vs 2027E · $B）</div>
+            <span class="pill pill-warn">2027E +56% → 2028E +7%~9%</span>
+          </div>
+          <div class="chart-sub">五大云厂资本开支对比（2026E 浅蓝灰 vs 2027E 深藏蓝）· 大云 Capex 占美 GDP 3.3%–3.5%</div>
+          <div class="chart-scroll" id="chart-2c"></div>
+          <div class="chart-foot">
+            <strong>节奏提示：</strong>全球云 Capex 预计 2027E 达 <strong>$1.62T (+56%)</strong>，2028E 骤降至 <strong>$1.78T (+7%~9%)</strong>；Meta 盘面已交易 2028 削减 1/3 预算传闻。
+          </div>
+        </div>
+
+        <!-- 2D. 存储 60 日双向撕裂 / ERCOT 180GW 结构 -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title" id="title-2d">2D. 存储 60 日双向撕裂</div>
+            <div class="seg-tabs" id="tabs-2d">
+              <button type="button" class="seg-btn active" data-view="mem">存储 60 日双向撕裂</button>
+              <button type="button" class="seg-btn" data-view="ercot">ERCOT 180GW 结构</button>
+            </div>
+          </div>
+          <div class="chart-sub" id="sub-2d">红条向左为现货/新预期跌幅，绿条向右为合约 ASP 与美光盈利韧性</div>
+          <div class="chart-scroll" id="chart-2d"></div>
+          <div class="chart-foot" id="foot-2d"></div>
+        </div>
+
+        <!-- 2E. 摩根大通 2026–2028 CoWoS 下修 -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title">2E. 摩根大通 2026–2028 CoWoS 下修（千片晶圆）</div>
+            <span class="pill pill-warn">全市场：-4% / -5% / -6%</span>
+          </div>
+          <div class="chart-sub">2025Q1 来首次下调全市场 CoWoS 需求；2028 供需基本平衡但需求仍增 37%</div>
+          <div class="chart-scroll" id="chart-2e"></div>
+          <div class="chart-foot">
+            <strong>瓶颈与转向：</strong>Rubin 爬坡慢、AWS Trn3 液冷落地难、TPUv9 受基板与 EMIB-T 良率瓶颈压制；非台积电 OSAT 溢出砍 <strong>-30%/-17%/-29%</strong>；台积电 27 底产能 ~195k wfpm，2028 转向 CoWoS-L/CoPoS/SoIC。
+          </div>
+        </div>
+
+        <!-- 2F. LLM Token 价格（SDLLMTK） -->
+        <div class="card chart-card">
+          <div class="chart-top">
+            <div class="chart-title">2F. LLM Token 价格：年中见顶，11 月底触底后反弹</div>
+          </div>
+          <div class="chart-sub">Silicon Data 综合指数 SDLLMTK（美元/百万 Token · 25/12 至 26/12/16）</div>
+          <div class="chart-scroll" id="chart-2f"></div>
+          <div class="chart-foot">
+            <strong>12/17 最新 $0.9453</strong>（单日 -3.0%，7 日 +11.4%，30 日 +19.1%，图中未追加）｜ 2025/12/01–2026/12/16 | 11/17 起为官方原值；此前按 12 个重叠日校准。反弹主因 ≥$3 高价新模型用量占比从 <strong>28%</strong> 飙升至 <strong>47%</strong>，贡献约八成涨幅，非普遍提价。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、四组核心矛盾 -->
+    <section id="sec-3">
+      <div class="sec-head">
+        <h2>三、四组核心矛盾</h2>
+        <span class="sec-note">左栏多头实证 · 右栏空头反证 · 底部裁决锚点</span>
+      </div>
+      <div class="grid-2" id="contra-grid"></div>
+    </section>
+
+    <!-- 四、基本面检验时间表 & 阅后即焚 -->
+    <section id="sec-4">
+      <div class="sec-head">
+        <h2>四、基本面检验时间表 &amp; 阅后即焚</h2>
+        <span class="sec-note">基本面定调事件与短线筹码交易结构严格隔离</span>
+      </div>
+      <div class="sec4-grid">
+        <div class="card" id="tl-card"></div>
+        <div>
+          <div class="burn-card" id="burn-card">
+            <div class="burn-head">
+              <span class="burn-title">「阅后即焚」短线筹码与交易结构栏</span>
+              <button type="button" class="btn burn-btn" id="btn-burn-inner">隐藏筹码栏</button>
+            </div>
+            <div class="burn-item">
+              <strong>1. 四巫日后的仓位接力</strong>
+              标普周涨 3.3% 至 <strong>7,301</strong>，半导体两日 +15% 为 2002 年来最大；高盛：负 Gamma、波动率回落与下行保护到期共同推动逼空，到期后技术性买盘减弱，<strong>12/21 周一才是真正考验</strong>。杠杆基金纳指期货 12/16 转为净多 9,316 手（12/14 为净空 47 手），高盛 12/19：CTA 已转为买方（下周约 $27.5 亿、未来一个月约 $165 亿），算法资金股票敞口处 2021/8 以来 11% 分位低位。
+            </div>
+            <div class="burn-item">
+              <strong>2. 入指生效与再平衡缩水</strong>
+              Anthropic 市值破 $2 万亿，12/21 起纳入纳指 100（摩根大通估 ETF 需求约 $187 亿），CRWV 移出；高盛把月末养老金买盘估计由 $630 亿下调至 <strong>$320 亿</strong>；NAAIM 47.13（上版读数）为 2025/4 来新低。
+            </div>
+            <div class="burn-item">
+              <strong>3. 美光回购解禁与关键点位</strong>
+              美光 12/9–17 已回购 $191.2 亿（均价约 $765），<strong>12/21 起可自主动用剩余 $520 亿额度</strong>；12/18 收 $806.37。下周关注点位：标普 7,250、10Y 5.0%、美元/日元 161、2027/12 SOFR 隐含利率 4.8%（11 月来纳指每轮反弹均在此停滞，现 4.71%）；12/23 核心 PCE 为首轮脱锚检验。
+            </div>
+          </div>
+          <div class="burn-placeholder" id="burn-placeholder">
+            已隐藏「阅后即焚」短线筹码栏 · 点击顶部「阅后即焚：显示筹码栏」可随时恢复。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五、五家大厂对照表 -->
+    <section id="sec-5">
+      <div class="sec-head">
+        <h2>五、五家大厂对照表</h2>
+        <span class="sec-note">横向对比 12/18 最新 Capex、供应链、变现与信用约束</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">核心玩家</th>
+              <th style="width:175px;">Capex 规模与节奏</th>
+              <th style="width:225px;">算力/模型与供应链进展</th>
+              <th style="width:205px;">变现与订单硬指标</th>
+              <th style="width:190px;">现金流与信用约束</th>
+              <th style="width:95px;">跟踪状态</th>
+            </tr>
+          </thead>
+          <tbody id="hyper-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 六、高频指标明细库 -->
+    <section id="sec-6">
+      <div class="sec-head">
+        <h2>六、高频指标明细库（三层 18 项实盘指标）</h2>
+        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 82.5 版数据）</span>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group" id="ind-tier-btns">
+          <button type="button" class="btn active" data-tier="all">全部 (18)</button>
+          <button type="button" class="btn" data-tier="第一层">第一层 · 宏观与信用 (9)</button>
+          <button type="button" class="btn" data-tier="第二层">第二层 · 算力与需求 (4)</button>
+          <button type="button" class="btn" data-tier="第三层">第三层 · 瓶颈与估值 (5)</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex:1 1 260px;justify-content:flex-end;">
+          <input type="search" id="ind-search" class="search-box" placeholder="搜索指标名、读数、边际变化或阈值…">
+          <button type="button" class="btn active" id="btn-export-csv">复制 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:135px;">层级</th>
+              <th style="width:195px;">指标名称</th>
+              <th style="width:195px;">最新实盘读数（日期）</th>
+              <th style="width:210px;">边际变化</th>
+              <th style="width:185px;">关键警戒 / 反转阈值</th>
+              <th style="width:88px;">当前状态</th>
+            </tr>
+          </thead>
+          <tbody id="ind-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 七、未来关键催化与验证日历 -->
+    <section id="sec-7">
+      <div class="sec-head">
+        <h2>七、未来关键催化与验证日历</h2>
+        <span class="sec-note">7 个高密度时间节点 · 按日期先后排列</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </section>
+
+    <footer>
+      <span>AI 逻辑跟踪表 · 第 82.5 版（2026-12-19 中午 · 81.5 暖米白纸质母版结构对齐版）</span>
+      <span>纯离线单文件机构买方底稿 · 仅作研究跟踪整理，不构成投资建议</span>
+    </footer>
+
+    <details style="margin-top:18px;font-size:12.5px;color:#36342f;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;">
+      <summary style="cursor:pointer;font-weight:600;">本版更新说明与来源</summary>
+      <ul style="margin:8px 0 4px;padding-left:18px;line-height:1.7;">
+        <li><strong>v82.5 来源：</strong>知识星球·404K Frontier AI 12/19 10:34–12:10 全部帖子（11 条）；订阅公众号 12/18 16:00–12/19 12:10 文章（经进门财经公众号库读取）。本版只新增一项达到准入门槛的监管事实，其余读数沿用 v82.4。</li>
+        <li>BIS 实体清单：新增 47 个实体，12/18 生效、12/22 见刊（FR Doc 2026-26009，RIN 0694-AK61），全部推定拒绝，19 个附脚注 4；按目的地计新加坡 13、台湾 12、马来西亚 9、中国 3、日本 3。来源：<a href="https://public-inspection.federalregister.gov/2026-26009.pdf">联邦公报公示稿 2026-26009</a>（经公众号·合规观澜 12/19 07:26 提示后核对原文）</li>
+        <li>阅后即焚栏：CTA 由“约 $290 亿美股空头”改为“转为买方（下周约 $27.5 亿、一个月约 $165 亿）”，并补充算法资金股票敞口 11% 分位。来源：公众号·2030FY 12/19 转译高盛资金流报告；知识星球·404K Frontier AI 12/19 11:10</li>
+        <li><strong>未入表（门槛外）：</strong>Anthropic 收紧 LLM 预训练研究防护、下一次大型预训练推迟至少 6 周（政策动向，观察是否形成立法等待期）；高盛称 SpaceX 2027 年 AI 资本开支 $2,599 亿、年内新增约 7GW（单家卖方模型）；IREN 合同单位经济学、Nebius 50MW 站点（单家/单站点）；美银网络安全报告（表外）；日本出口管制修订（明确面向数据中心的芯片除外）。</li>
+        <li><strong>v82.4 框架调整：</strong>指标库由 15 项增至 18 项——第一层新增“AI 公司表外承诺总量（欧央行口径）”“美国高收益债利差（大盘）”，第二层新增“算力租赁合同可撤销性”。来源：知识星球·404K Frontier AI 12/19 02:38（图表来源欧央行）、02:41、01:04（Evercore 报告摘要）。</li>
+        <li><strong>v82.3 补看：</strong>知识星球·404K Frontier AI 12/19 00:35–05:35 全部帖子（49 条）。新增入表：欧央行口径 AI 公司表外承诺及担保约 $4.8 万亿 / 表内负债约 $2 万亿（404K 02:38，图表来源欧央行）；美国高收益债利差 3.82%（12/15）→ <strong>3.46%（12/17）</strong>（404K 02:41）；点阵图 8/18 人预计 2027 年加息 3 次、核心 PCE 推算 3.3%–3.4%、通胀扩散与实际时薪 -0.7%（404K 01:19、02:37、04:24）；圣路易斯联储供给冲击拆分（404K 05:00）；Ciena 业绩会交期与订单（404K 05:01）；美光业绩会押金与涨价斜率（404K 03:48）；GPU 租金数据源分歧（404K 02:37）；JPM AI 网络市场（404K 02:40）；Gemini Helium 成本（404K 01:03、01:21）；英伟达 $5,000 亿融资计划兜底收窄（404K 00:48，The Information 报道，待验证）；2027/12 SOFR 4.8% 点位（404K 01:19）。</li>
+        <li><strong>v82.2 框架调整：</strong>指标库新增三项常驻指标——“英伟达表外担保敞口”“AI 相关投资级发债规模”（第一层）与“北美规划容量可信度”（第三层），矛盾四裁决锚点改为常驻跟踪容量可信度。数据与 v82.1 相同，来源见下。</li>
+        <li><strong>v82.1 来源：</strong>知识星球·404K Frontier AI 12/19 05:35–10:34 全部帖子（52 条文字及数据长图）；进门财经·花旗美光点评、美光 FY27Q1 电话会纪要、海豚研究点评（交叉核对）。404K 帖内 PDF 无法通过接口读取，仅用其帖内摘要。</li>
+        <li>甲骨文 5Y CDS：376bp（12/15）→ <strong>349bp</strong>（12/18 当周，跌破 370 修复线）；高收益债利差周内 -18bp；3M/2Y 加息溢价扩至 42bp。来源：知识星球·404K 12/19 07:30 本周回顾</li>
+        <li>英伟达 10-Q 兜底最高 $1,180 亿 + 回租 $320 亿；北美 586GW 仅 34% 可信；Nscale 8GW 园区停工。来源：知识星球·404K 12/19 09:00 伯恩斯坦数据中心报告摘要</li>
+        <li>GPU 租金 B300/B200/H100：$9.06/$7.55/$3.19 → <strong>$9.00/$7.54/$3.19（12/18）</strong>；SDLLMTK $0.9748 → <strong>$0.9453（12/17）</strong>。来源：知识星球·404K 12/19 07:01 数据长图</li>
+        <li>JPM HBM 缺口 27/28 年 17%/12%、台系基板 27Q1 涨价约 10%、CoWoS 细项：知识星球·404K 12/19 05:44 / 10:05 / 10:33；伯恩斯坦与花旗美光观点：404K 06:31、07:01，进门财经·花旗报告</li>
+        <li>日央行细节、威廉姆斯表态、大云发债 $3,250 亿、LightCounting 光模块、甲骨文新墨西哥管道延期、美光回购额度、高盛养老金与仓位：知识星球·404K 12/19 07:30–09:54 各帖</li>
+        <li><strong>以下为 v82.0（12/19 凌晨）说明：</strong></li>
+        <li>10Y 美债：4.97%（12/17）→ <strong>4.98%（12/18 收盘，周内 +10bp）</strong>；2Y 约 4.82%、30Y 约 5.37%。来源：<a href="https://www.etftrends.com/fixed-income-content-hub/treasury-yields-snapshot-december-18-2026/">ETF Trends 12/18</a>、<a href="https://www.cnbc.com/2026/12/18/treasury-yields-bonds-fed.html">CNBC 12/18</a></li>
+        <li>联储 1 月加息概率：80%–87%（12/18 标注）→ <strong>约 80%（12/17 CME FedWatch）</strong>；美联储已于上周加息至 4.00%–4.25%。来源：<a href="https://fool.com/retirement/advisor/2026/12/18/advisor-insights-brought-to-you-by-the-motley-fool">Motley Fool 12/18</a></li>
+        <li>美光股价：12/17 盘后 -7% → <strong>12/18 收 $806.37（-6.22%）</strong>，高于 $765 回购成本线（单一报价页来源，待交易所数据复核）。来源：<a href="https://finviz.com/stock?t=MU">Finviz MU</a></li>
+        <li>四巫日结果：待验证 → <strong>标普 +1.46% 至 7,301.33、纳指 +1.92% 至 24,888.18、道指 +1.23%；周涨 3.33% / 5.51%；VIX 跌近 15%</strong>。来源：<a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-18">CEO Economy</a>、<a href="https://stockmarketwatch.com/digest/2026-12-18">StockMarketWatch</a>、<a href="https://vistapglobal.com/wall-street-weekly-market-summary-december-18-2026-stocks-rally-into-record-options-expiry-as-anthropic-tops-2-trillion-and-the-fed-rethinks-its-dot-plot-amzn-ant-crwd-eprx-googl-nvda-p/">Vista Global 周报</a></li>
+        <li>DDR5 16Gb 颗粒现货：$52.5（12/16）→ <strong>$51.333（12/18，单日 -1.28%）</strong>；较 10 月底 $61.50 累计约 -16.5%（图 2D 同步）。来源：<a href="https://www.trendforce.com/price/dram/dram_spot">TrendForce DRAM 现货页</a>、<a href="https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high">Tom's Hardware</a></li>
+        <li>Anthropic 纳指 100 入指：12/21 开盘前正式生效（CRWV 等 5 家移出）。来源：<a href="https://stockanalysis.com/news/nasdaq-100-reconstitution-2026-coreweave-out/">StockAnalysis</a>、<a href="https://thenextweb.com/news/anthropic-to-join-nasdaq-100-as-coreweave-drops-out-in-annual-reshuffle">The Next Web</a></li>
+        <li>芯片出口立法：MATCH / AI OVERWATCH / Chip Security 三法案随 NDAA 程序性投票受阻，须在 2027/1/3 前挽救否则顺延至下届国会；未检索到 12/22 单独表决的公开确认。来源：<a href="https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html">CNBC 12/10</a>、<a href="https://chipdispatch.com/articles/house-stalls-defense-bill-freezing-new-chip-export-controls">Chip Dispatch</a></li>
+        <li><strong>沿用旧值（未找到 12/17 后公开新读数）：</strong>CoreWeave 债 YTM/G 利差、中间层租户债、软银/甲骨文 5Y CDS、GPU 租金（Silicon Data B200 $7.55 / H100 $3.19 与上版一致）、SDLLMTK、Ramp 指数、CoWoS 预测、ERCOT、五大云 Capex、SPX 净 GEX 与 NAAIM（付费终端）、日央行 1.50%（会后官方公告未检索到，沿用上版）。</li>
+      </ul>
+    </details>
+  </main>
+
+  <div class="chart-tip" id="chart-tip"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         全量核准数据（第 82.5 版）
+         ========================================================= */
+      const KPIS = [
+        { label: "10Y 美债 / 日央行利率", val: "4.98% / 1.50%", pill: "3M/2Y 加息溢价扩至 42bp", tone: "bad" },
+        { label: "CoreWeave 无担保债 YTM", val: "15.13%–16.32%", pill: "12/16 止血 · G 利差 1,160bp", tone: "warn" },
+        { label: "美光 FY27Q1 / Q2 指引", val: "$636亿 / $680亿", pill: "87% 毛利横盘 · 12/18 收 -6.2%", tone: "warn" },
+        { label: "B200 租金 / Token 均价", val: "$7.54/h / $0.9453", pill: "7 日 -1.8% / +11.4% · 高位走平", tone: "warn" },
+        { label: "2026–28E CoWoS 修正", val: "-4% / -5% / -6%", pill: "JPM 2025Q1 来首次下调", tone: "warn" }
+      ];
+
+      const CHAIN = [
+        {
+          step: "① 钱变贵",
+          badge: "高警报",
+          tone: "bad",
+          summary: "本期边际：继续收紧。日央行加息至 1995 年来最高并暗示 3 月再加，纽约联储威廉姆斯称明年可能需进一步收紧，点阵图 18 人中 8 人预计 2027 年加息 3 次，3M/2Y 加息溢价扩至 42bp；反向信号是纽约联储恢复购债、油价自高点回落近 30%，但尚未改变债市定价。",
+          rows: [
+            { dim: "利率中枢", ind: "10Y 美债收益率", prev: "4.97%（12/17）", now: "4.98%（12/18）", m: "↑ 收紧", t: "bad", read: "周内累计 +10bp，距 5% 红线仅 2bp；风险偏好回升叠加油价走高，压低避险买盘。" },
+            { dim: "政策路径", ind: "美联储加息定价：1 月加息概率 / 3M-2Y 加息溢价", prev: "约 82%（12/16）/ —", now: "约 80%（12/17）/ 42bp（12/18，重新扩大）", m: "↑ 收紧", t: "bad", read: "周四股市大涨时 2Y 反升 10bp，市场定价更多而非更少的加息；威廉姆斯称“明年很可能适合进一步收紧”，并把 AI 列为持续通胀推手；12 月点阵图上调 2027/28 年末利率预测，18 人中 8 人预计 2027 年再加息 3 次。" },
+            { dim: "全球同步", ind: "日央行政策利率", prev: "1.25%", now: "1.50%（12/18，7:2 投票）", m: "↑ 收紧", t: "bad", read: "1995 年来最高；植田暗示继续收紧，经济学家预期 3 月再加息、终点 2%；美元/日元 161.30，全球低成本资金来源继续收窄。" },
+            { dim: "全球同步", ind: "欧央行存款利率", prev: "2.50%", now: "2.75%（12/17）", m: "↑ 收紧", t: "bad", read: "同时上调 2027 通胀预期至 3.1%；英央行 5:4 按兵不动，是主要央行中唯一的缓冲。" },
+            { dim: "通胀输入", ind: "美国 11 月进口价 / 核心 PPI", prev: "", now: "进口价环比 +0.8%（半导体同比 +50.9%）/ 核心 PPI 环比 +0.44%", m: "↑ 加剧", t: "bad", read: "AI 硬件涨价进入通胀数据，古尔斯比点名 AI 基建引发需求过热型通胀。" },
+            { dim: "通胀输入", ind: "美国核心 PCE（12/23 公布）", prev: "10 月 3.3%", now: "11 月预期 3.3%–3.4%（花旗 3.4%；斯旺克按 CPI/PPI/进口价细项推算）", m: "待验证", t: "neu", read: "若高于 3.4%，1 月加息与 10Y 破 5% 的概率同步上升；通胀在扩散，约 55% 的 CPI 分项同比涨超 3%（疫情前约 32%），亚特兰大联储九项基础通胀指标全部高于 2%。" },
+            { dim: "增长约束", ind: "美国 11 月失业率 / 中位失业时长", prev: "", now: "4.0% / 12.2 周（1967 年来最长）", m: "↑ 恶化", t: "bad", read: "就业走弱、实际时薪同比 -0.7%（11 月）而央行仍在收紧；零售销售控制组环比 +0.7%，给了联储无视疲弱调查数据的理由，“放缓即降息”的退路变窄。" },
+            { dim: "反向信号", ind: "纽约联储储备管理购债 / 原油", prev: "", now: "资产负债表扩张约 $2,000 亿 / 较高点跌近 30%", m: "↓ 缓和", t: "ok", read: "部分卖方据此判断鹰派已在 12 月见顶、隐含通胀接近 2%；圣路易斯联储拆分显示 10 月 PCE 超趋势部分约 88% 来自供给冲击；但同期 3M/2Y 加息溢价仍在扩大，债市尚未采信。" }
+          ]
+        },
+        {
+          step: "② 钱变少",
+          badge: "警戒",
+          tone: "bad",
+          summary: "本期边际：市场利差修复，敞口向供应商转移。甲骨文 5Y CDS 由 376bp 降至 349bp、高收益债利差 12/17 单日收窄 33bp（年内最大，但年内仍走阔 80bp）；但欧央行口径 AI 公司表外承诺约 $4.8 万亿、为去年三倍以上，英伟达 10-Q 披露为合作方兜底最高 $1,180 亿、承诺回租 $320 亿，Nscale 因融资未落地停工 8GW 园区，无强信用兜底主体的融资缺口并未消失。",
+          rows: [
+            { dim: "市场利差", ind: "甲骨文 5Y CDS / 美国高收益债利差", prev: "376bp（12/15）/ 3.82%（12/15 年内高点）", now: "349bp（12/18 当周）/ 3.46%（12/17）", m: "↓ 修复", t: "ok", read: "甲骨文跌破 370bp 修复线；高收益债 12/17 单日收窄 33bp 为年内最大，但仍高于季初、年内走阔 80bp；中间层租户债（甲骨文 11.74%、软银 11.88%、英伟达 TRACTD 12.02%，12/16）暂无新读数。" },
+            { dim: "供应商兜底", ind: "英伟达 10-Q：为合作方租赁/电力/系统担保 + 新云回租承诺", prev: "", now: "最高 $1,180 亿 + $320 亿", m: "新增", t: "bad", read: "英伟达承认新云与前沿实验室难以获得长期合同和投资级融资，至今未发生担保付款；叠加 Vera Rubin 分成模式，风险从信用市场转到英伟达资产负债表。另据 The Information 报道（待验证），Apollo 与高盛正为英伟达约 $5,000 亿芯片融资计划设计特殊债务结构，因其亏损兜底范围小于以往，部分贷款方不安。" },
+            { dim: "项目融资", ind: "Nscale 西弗吉尼亚 8GW 园区（为 Anthropic 准备）", prev: "", now: "因融资未落地停工", m: "↑ 收紧", t: "bad", read: "融资不到位已开始直接卡住吉瓦级项目（据伯恩斯坦）。" },
+            { dim: "大厂发债", ind: "大云年内 AI 相关发债 / 2027E", prev: "", now: "约 $3,250 亿 / $4,100 亿（大摩）", m: "↑ 供给压力", t: "warn", read: "AI 债占全部公司债发行 15%，约为去年两倍；某主流投资级指数年内跌约 1.9%，跑输高收益债与美债。" },
+            { dim: "监管定性", ind: "AI 相关表外义务（美联储 / 欧央行）", prev: "$3 万亿（12/16 鲍曼首次公开警示）", now: "欧央行：表外承诺及担保约 $4.8 万亿、表内负债约 $2 万亿（截至 11/30 披露）", m: "↑ 关注升级", t: "bad", read: "欧央行口径覆盖谷歌、Meta、Anthropic、微软、亚马逊、甲骨文、英伟达、博通：表内负债 2026 年增超 50%，表外承诺增至三倍以上。鲍曼补充：AI 数据中心融资“类似私募信贷”，美联储对保险等非银贷款方无数据收集权。" },
+            { dim: "模型公司", ind: "OpenAI 循环信贷扩容", prev: "", now: "$52 亿扩贷遭大行抵制（12/16）", m: "↑ 收紧", t: "bad", read: "26/27 年预计烧钱 $450 亿 / $400 亿，银行端开始设限。" },
+            { dim: "新云信用", ind: "CoreWeave 无担保 '31 G 利差", prev: "1,213bp（12/15 峰值）", now: "1,160bp（12/16）", m: "↓ 止血", t: "ok", read: "单日反弹 +1.04~1.34 点，但仍在 >1,000bp 困境区；12/21 移出纳指 100 带来被动卖压。" }
+
+          ]
+        },
+        {
+          step: "③ 项目推迟/被砍与瓶颈",
+          badge: "分化",
+          tone: "warn",
+          summary: "本期边际：瓶颈加剧，出口管制转入执法。BIS 12/18 生效新增 47 个实体，集中打击向远程用户出租算力、转运先进服务器的东南亚云服务商与贸易商；甲骨文为 OpenAI 建设的新墨西哥园区供气管道再推迟 3 个月，台系基板厂 27Q1 起涨价约 10%；伯恩斯坦测算北美 586GW 在建/规划容量仅 34% 可信，2027 仍紧、2028 可能过剩。",
+          rows: [
+            { dim: "电力并网", ind: "ERCOT Batch Zero 审核 / PJM 容量拍卖", prev: "", now: "72.8GW 基荷确认、107.3GW 推迟至 2027/10/8 / PJM 提议取消明年 5 月拍卖", m: "分化", t: "warn", read: "ERCOT 过审率 95%，项目是推迟不是取消；东部电网定价机制不确定。" },
+            { dim: "电力并网", ind: "甲骨文为 OpenAI 建设的新墨西哥数据中心供气管道", prev: "已获 FERC 批准", now: "再推迟 3 个月", m: "↑ 推迟", t: "bad", read: "电力配套成为甲骨文 OCI 交付节奏的直接变量。" },
+            { dim: "设备", ind: "HORIBA MFC（全球约 60% 份额）/ 变压器 / Ciena 光网络线路系统交期", prev: "", now: "1 月起断货预警 / 16–26 个月 / 4–5 个季度", m: "↑ 加剧", t: "bad", read: "半导体、电力与光网络设备同时受限；Ciena 业绩会：订单约为营收 2.3 倍、已传导涨价，首签延至 2029 年的长约。" },
+            { dim: "材料", ind: "台系基板供应商 2027Q1 报价", prev: "", now: "5–6 家主要客户接受约 10% 涨价（JPM）", m: "↑ 涨价", t: "bad", read: "基板与 EMIB-T 良率同为 TPUv9 下修原因，瓶颈正在转化为成本上升。" },
+            { dim: "容量可信度", ind: "北美在建/规划数据中心容量（伯恩斯坦）", prev: "", now: "586GW，仅 34%（约 199GW）可信；运营中约 58GW", m: "新增", t: "warn", read: "新云与前矿企在线不足 5GW、对外公布超 60GW；未来五年美国新增约 100GW，2027 仍紧、2028 可能过剩。" },
+            { dim: "出口管制·行政", ind: "“入华变砖”规则 / BIS 远程访问规则", prev: "", now: "卢特尼克称 1 个月内出台 / RIN 0694-AK63 已送审 OIRA", m: "↑ 升级", t: "bad", read: "从限制出货升级到软件定位与远程访问，影响已售芯片的可用性。" },
+            { dim: "出口管制·执法", ind: "BIS 实体清单（FR Doc 2026-26009，12/22 见刊）", prev: "11/25 已列入 Megaspeed 马来西亚主体、MSFusion、Swiftdata 等（91 FR 76149）", now: "12/18 生效新增 47 个实体（按目的地计新加坡 13、台湾 12、马来西亚 9、中国 3、日本 3），全部推定拒绝，19 个附脚注 4 外国直接产品规则", m: "↑ 升级", t: "bad", read: "列名理由写明向“令人关切的远程最终用户”大规模提供算力、为“超级智能”研发转运先进服务器，以及在最终用途核查中拖延或误导；Megaspeed 印尼公司与 Novagate Cloud 六国主体在列，在途货物宽限至 2027/1/19。" },
+            { dim: "出口管制·立法", ind: "MATCH / AI OVERWATCH / Chip Security 三法案", prev: "拟随 NDAA 通过", now: "随 NDAA 程序受阻，须 2027/1/3 前挽救", m: "↓ 缓和", t: "ok", read: "12/22 单独表决的排期尚未见公开确认。" }
+          ]
+        },
+        {
+          step: "④ 订单、价格与需求",
+          badge: "韧性与重估",
+          tone: "ok",
+          summary: "本期边际：近端高位走平，远期继续下修。GPU 租金 7 日持平到微跌（B200 -1.8%）、Token 均价单日回落 3%；美光指引与 HBM 规模低于伯恩斯坦预期，LightCounting 预计光模块增速 2028 降至 20%；支撑在于 JPM 测算 2027/28 年 HBM 缺口仍有 17%/12%。",
+          rows: [
+            { dim: "算力租金", ind: "B300 / B200 / H100 每小时租金", prev: "$9.06 / $7.55 / $3.19（12/16）", now: "$9.00 / $7.54 / $3.19（12/18）", m: "→ 走平", t: "warn", read: "7 日 -0.3% / -1.8% / +0.3%，30 日仍 +20.5% / +8.6% / +6.0%；斜率由上行转为高位横盘。注意数据源分歧：11/19–12/17 B300 Ornn 按需 -12.4%、Silicon Data 新云 +21.3%、Liquid Compute 一年期 +10.4%；三年期 B300 报价约 $5.10–5.50/h。" },
+            { dim: "Token 价格", ind: "Silicon Data 综合均价 SDLLMTK（每百万 Token）", prev: "$0.9748（12/16）", now: "$0.9453（12/17）", m: "→ 高位回落", t: "warn", read: "单日 -3.0%，7 日仍 +11.4%、30 日 +19.1%；专有模型 $2.59（30 日 +24.8%）强于开放模型 $0.43。" },
+            { dim: "企业用量", ind: "Ramp 企业 Token 指数", prev: "", now: "276.6（12/11，新高）", m: "↑ 走强", t: "ok", read: "周环比 +4.4%，4 周 +13.3%。" },
+            { dim: "存储", ind: "HBM 供应缺口占需求比（JPM）", prev: "", now: "2027 年约 17% / 2028 年约 12%", m: "↑ 紧缺延续", t: "ok", read: "缺口收窄但仍为正；美光 FY27 约 80%、FY28 约一半位元已签约。" },
+            { dim: "存储", ind: "美光营收指引 / 卖方 FY28 预期", prev: "Q1 $636 亿 / 约 87%", now: "Q2 指引 $680 亿 / 约 87%；伯恩斯坦预计 FY28 营收 $2,554 亿（FY27E $2,863 亿）", m: "↓ 远期下修", t: "bad", read: "指引低于伯恩斯坦 $708 亿预测，2027 HBM 规模约 $2,000 亿低于其 $2,280 亿；HBM4 交叉点（2027 初）晚于同业，1/1 HBM 价格重置是下一验证点。业绩会：本季 DRAM 涨约 10%（上季高双位数），涨价斜率放缓；客户上季存入 $138 亿押金锁定供应；部分新云订单走软，被其他数据中心客户抵消。" },
+            { dim: "存储", ind: "DDR5 16Gb 现货 / 花旗 DRAM·NAND 合约", prev: "$52.50（12/16）", now: "$51.33（12/18）；花旗：2 月季 DRAM +3%、NAND -8%，27Q2 DRAM -3%", m: "↓ 下修", t: "bad", read: "NAND 先于 DRAM 转弱；美光把 27/28 年 NAND 供需判断由“更紧”下调为“与 2026 相当”。" },
+            { dim: "光互连", ind: "以太网光模块增速（LightCounting）/ AI 网络市场（JPM）", prev: "", now: "2026 +117% → 2027 +47% → 2028 +20% / 2026–30 年 CAGR 近 60%（$450 亿 → $2,700 亿+）", m: "分歧", t: "warn", read: "LightCounting 为“软着陆”情形并提示 27–28 年可能过剩；JPM 则看跨数据中心互联三位数增长，并预计 2028 年加速器出货翻倍至 3,000 万颗、非英伟达份额升至约 60%。" },
+            { dim: "远期产能", ind: "摩根大通 CoWoS 需求预测 2026 / 27 / 28E", prev: "", now: "下修 -4% / -5% / -6%", m: "↓ 下修", t: "bad", read: "2025Q1 以来首次下调；AWS Trn3 约 130 万颗顺延至 2028，2028 供需基本平衡。" }
+          ]
+        }
+      ];
+
+      const CONTRADICTIONS = [
+        {
+          title: "矛盾一：杰文斯悖论 vs 企业支出平台期与多模型控本",
+          badge: "结构分化",
+          tone: "ok",
+          bull: "Token 均价 30 日 +19.1% 至 $0.9453（专有模型 +24.8%）、Ramp 276.6 新高、阿里/字节 MaaS ARR 破 300/500 亿、Model 7/Astra/Titanium/PI π1 拓宽新场景。",
+          bear: "谷歌 Gemini Helium 以约 1/3 单任务成本追平 Opus 5.5 智能指数（每百万 Token $1.50/$7.50）、Rippling 0.64% 薪酬占比停滞、Meta 推 Token 限额、500 强部署多模型路由切低价、Copilot 席位降速至 15%。",
+          anchor: "裁决锚点：Token 均价 12/17 单日回落 3% 但 7 日仍 +11.4%，专有模型价格强于开放模型，结构上移未逆转；但前沿级低价模型（Gemini Helium）若抢占用量，高价模型占比与 SDLLMTK 的上移可能放缓。"
+        },
+        {
+          title: "矛盾二：大厂硬基建刚性扩张 vs 表外信用债与 2028 融资断崖",
+          badge: "偏空高压",
+          tone: "bad",
+          bull: "AWS 27/28 连增 40%、甲骨文 OCI +146% 与 $1,100 亿融资缓冲、Anthropic 洽谈 $170 亿债、英伟达海外租赁 1GW 5 年 FCF $521 亿、CoreWeave 债 12/16 止血、甲骨文 5Y CDS 降至 349bp、高收益利差周内收窄 18bp。",
+          bear: "鲍曼警示 $3 万亿表外债、英伟达 10-Q 兜底最高 $1,180 亿 + 回租 $320 亿、Nscale 8GW 园区因融资停工、大云年内发债约 $3,250 亿压低投资级债、OpenAI 扩贷遭抵制、10Y 4.98%+日央行 1.50%。",
+          anchor: "裁决锚点：市场利差先行修复，但风险正从信用市场转向英伟达资产负债表；无强信用兜底主体的项目已出现因融资停工，大厂信用盾牌完好但发债正挤压投资级市场。"
+        },
+        {
+          title: "矛盾三：存储“这次不一样” vs 毛利见顶与 2027/28 供需转折",
+          badge: "极致撕裂",
+          tone: "warn",
+          bull: "JPM 测算 27/28 年 HBM 缺口 17%/12%、美光 Q1 $636 亿 / FCF $365 亿 / 追加 $360 亿回购、29 份 SCA RPO $1,720 亿锁 FY27 80%/FY28 50%、HBM5 晶圆比 >5:1、ID2 仅 28 年末洁净室就绪。",
+          bear: "Q2 环比骤降至 +7% 与 87% 毛利横盘致盘后跌 7%、伯恩斯坦预计美光 FY28 营收降约 11% 且 SCA 仅覆盖未来 4 年收入约 16%、花旗把 27Q2 DRAM 合约调成 -3% 且 NAND 连跌三季、高盛看 2028 HBM 跌 10–17%、TLC 现货跌 51.6%、AMD MEXT 省 50% DRAM。",
+          anchor: "裁决锚点：2027 盈利与回购下限已锁定（12/21 起可自主动用 $520 亿回购额度），但卖方对 FY28 的分歧已公开化（花旗 TP $1,000 vs 伯恩斯坦 $760），估值锚切换至 1/1 HBM 价格重置与 2028 周期。"
+        },
+        {
+          title: "矛盾四：物理瓶颈护航长景气 vs 2028 减速与出口监管重拳",
+          badge: "政策压制",
+          tone: "warn",
+          bull: "ERCOT 95% 过审 72.8GW 基荷落地、变压器交期 16–26 月且中国 11 月出口 +53.1%、HORIBA MFC 断货、捷普 FY27 AI +92%、博通 28E CoWoS 上修 +4%、台系基板 27Q1 起涨价约 10%。",
+          bear: "JPM 2025Q1 来首砍 CoWoS -4%/-5%/-6% 且 OSAT 溢出砍近三成、ERCOT 107.3GW 延半年、Nebius 密苏里跳票、伯恩斯坦称北美 586GW 仅 34% 可信且 2028 或过剩、LightCounting 光模块增速 2028 降至 20%、商务部 1 月内出“入华变砖”+ OIRA 远程访问新规、BIS 12/18 新增 47 个实体（东南亚云服务与转运商）。",
+          anchor: "裁决锚点：物理瓶颈正转化为涨价（基板 +10%）托住 2027；2028 的分歧从“需求是否放缓”扩展到“宣布容量有多少能建成”——常驻跟踪规划容量可信度（伯恩斯坦 34%），可信比例下修或大型园区停工增多即强化 2028 过剩判断；行政端执法先行（BIS 12/18 新增 47 个实体），“入华变砖”与远程访问规则仍待落地。"
+        }
+      ];
+
+      const TIMELINE_GROUPS = [
+        {
+          title: "已落地核验（12/15 – 12/19 中午）",
+          rows: [
+            { date: "12/15", text: "11 月核心 PPI +0.44% 爆表；甲骨文 10-Q 现 $2,630 亿新租赁与 $133 亿监管退款负债。", pill: "已落地", tone: "bad" },
+            { date: "12/16", text: "美联储副主席鲍曼首警 $3 万亿表外债；OpenAI $52 亿扩贷遇阻；CRWV 债单日止血；BIS 远程访问规则送审 OIRA。", pill: "已落地", tone: "warn" },
+            { date: "12/17", text: "美光 FY27Q1 全面超预期但 87% 毛利横盘致盘后 -7%；ERCOT 95% 过审但 107.3GW 延半年；欧央行加息至 2.75%，英央行按兵不动。", pill: "分化", tone: "warn" },
+            { date: "12/18 日", text: "日央行加息至 1.50%（7:2）；摩根大通 2025Q1 来首砍 CoWoS；花旗将 27Q2 DRAM 合约调负 -3%。", pill: "已落地", tone: "bad" },
+            { date: "12/18 晚", text: "四巫日平稳收官：标普 +1.46% 至 7,301、纳指 +1.92% 至 24,888、VIX 跌近 15%；美光收 $806.37（-6.2%）守住 $765；10Y 收 4.98%；高收益债实盘未见公开刷新。", pill: "分化", tone: "warn" },
+            { date: "12/18 BIS", text: "BIS 实体清单新增 47 个实体当日生效（新加坡、台湾、马来西亚为主，Megaspeed 印尼公司与 Novagate Cloud 六国主体在列），全部推定拒绝、19 个附脚注 4；联邦公报 12/22 见刊。", pill: "已落地", tone: "bad" },
+            { date: "12/19 上午", text: "甲骨文 5Y CDS 降至 349bp；英伟达 10-Q 披露兜底最高 $1,180 亿；JPM 称 HBM 27/28 年缺口 17%/12%；甲骨文新墨西哥供气管道再延 3 个月；伯恩斯坦下调美光 FY28 营收；欧央行口径 AI 公司表外承诺约 $4.8 万亿。", pill: "分化", tone: "warn" }
+          ]
+        },
+        {
+          title: "下周一生效（12/21）",
+          rows: [
+            { date: "12/21", text: "Anthropic 以 Fast Entry 正式纳入纳指 100（开盘前生效），CoreWeave 等 5 家移出；观察被动买盘落地后的承接。", pill: "待验证", tone: "warn" }
+          ]
+        },
+        {
+          title: "近期核心检验（12/22 – 2027/01）",
+          rows: [
+            { date: "12/22", text: "美国众议院拟单独表决 H.R.6875 (AI OVERWATCH)（公开报道未见排期确认；芯片三法案随 NDAA 受阻，须 1/3 前挽救）；四巫日后无机械买盘护航的承接。", pill: "待验证", tone: "warn" },
+            { date: "12/23", text: "美国 11 月核心 PCE 公布（花旗预期 3.4%，10 月 3.3%），检验 1 月加息定价（约 80%）与 10Y 美债 5.0% 红线攻防。", pill: "待验证", tone: "bad" },
+            { date: "2027/01", text: "三星初报与股东回报（1/8–11）、商务部“入华变砖”与 OIRA 规则落地、1/27 美联储议息与大云四季报。", pill: "待验证", tone: "neu" }
+          ]
+        }
+      ];
+
+      const HYPERSCALERS = [
+        {
+          name: "亚马逊 (AWS)",
+          capex: "2026E ~$220B → 2027E $310B+（显著增长）",
+          tech: "自研 Trainium：Trn3 约 130 万颗顺延至 2028（液冷难题），Trn4 2028 年约 190 万颗；拟投资宾州 Beaver Valley 小堆（最高 960MW）；连签 STM 激光器大单获 3,840 万股权证；联手谷歌施压 4-Hi HBM。",
+          rev: "AWS ARR $185B（AI ARR >$25B），Jassy 重申 2027–28 年均增 40%；服务器 2–3 年回本。",
+          fin: "LTM FCF -$42B，2027 续承压；12/16 租户债 6.56%–7.15%（全场最稳信用锚）。",
+          st: "信用最稳", tone: "ok"
+        },
+        {
+          name: "谷歌 (GOOGL)",
+          capex: "2026E ~$125B → 2027E ~$165B；表外承诺超 $1T 居首",
+          tech: "Brin 掌芯片分配权；TPUv9 受基板与 EMIB-T 良率压制；外售 TPU 给甲骨文/Jane Street；推网安模型 Gemini Titanium。",
+          rev: "Cloud 强增；明年起禁外部 Agent 留存数据超 30 天收“过路费”；买方将 Q1 搜索增速预期压至 5%–6%。",
+          fin: "2026 前 9 月回购归零转募股债，2027 为 FCF 低谷；Fluidstack 兜底债 7.17%–7.33%。",
+          st: "全栈领跑", tone: "ok"
+        },
+        {
+          name: "微软 (MSFT)",
+          capex: "2026E ~$170B（75% 投短寿命资产）→ 2027E ~$215B",
+          tech: "严控训练扩张（稳在 2GW），推理加速扩产；签雪佛龙 2.7GW 20 年照付不议购电协议；6 天 4 次宕机。",
+          rev: "Copilot 付费席位 3,800 万，但环比增速降至 15%（10 月财报隐去未披露）。",
+          fin: "五大云唯一 2027 保持正 FCF（+$27B）；AAA 信用最稳，5Y CDS 约 52bp。",
+          st: "纪律最强", tone: "ok"
+        },
+        {
+          name: "Meta (META)",
+          capex: "2026E ~$145B → 2027E ~$185B（盘面交易 2028 削减 1/3 传闻）",
+          tech: "官方澄清达成 2026 2.1GW 算力目标；路易斯安那 7 座燃气电厂（5.2GW）获批专供；推 Muse Video 2。",
+          rev: "广告现金牛托底；裁员 8,000 人且明年 1 月起推员工 AI Token 月度预算限额控本。",
+          fin: "2027 为 FCF 低谷；12/16 租户债 CLSPRK 8.63%（单日涨 0.44 点，G 利差 391bp）。",
+          st: "控本转向", tone: "warn"
+        },
+        {
+          name: "甲骨文 (ORCL)",
+          capex: "2026E ~$65B → FY27 指引 $90–95B",
+          tech: "GPU 利用率 98%，旧卡 6.5 小时加价 12% 转租；新墨西哥供气管道再延 3 个月；获英伟达 $157B 供应商融资额度（未提）。",
+          rev: "FY2Q27 OCI 同比 +146% 至 $10B；未确认履约义务（RPO）维持高位，但 10-Q 现 $133B 监管退款负债。",
+          fin: "Q2 FCF -$24.4B，表外新租赁 $263B；5Y CDS 降至 349bp（跌破 370 修复线），12/16 租户债 11.74% 初止血。",
+          st: "高杠杆警报", tone: "bad"
+        }
+      ];
+
+      const INDICATORS = [
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "10Y 美债收益率", val: "4.98% (12/18)", chg: "周内 +10bp，距 5.0% 红线 2bp；3M/2Y 加息溢价扩至 42bp", th: "≥ 5.00% 估值压制红线", st: "高危", tone: "bad" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "日央行利率 / 联储 1 月加息概率", val: "1.50% / ~80% (12/17 CME)", chg: "日央行 1995 年来最高，市场预期 3 月再加、终点 2%；FedWatch 约 82% → 80%", th: "12/23 核心 PCE > 3.4%", st: "高危", tone: "bad" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "CoreWeave 无担保债 YTM / G 利差", val: "15.13–16.32% / 1,160bp (12/16)", chg: "单日涨 +1.04~+1.34 点，较 1,213bp 止血", th: "> 1,000bp 违约定价困境区", st: "止血仍危", tone: "warn" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "中间层租户债 YTM (甲骨文/英伟达/软银)", val: "11.74% / 12.02% / 11.88% (12/16)", chg: "甲骨文/软银修复，英伟达 TRACTD 破 12%", th: "≥ 13.0% 跨层传染警报线", st: "警戒", tone: "warn" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "5Y CDS (软银 / 甲骨文)", val: "598bp (12/15) / 349bp (12/18 当周)", chg: "甲骨文跌破 370bp 修复线；软银暂无新读数", th: "软银 > 600bp / 甲骨文 > 420bp", st: "分化", tone: "warn" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "英伟达表外担保敞口 (10-Q)", val: "最高 $1,180 亿 + 新云回租 $320 亿 (12/19 披露)", chg: "新增常驻跟踪；至今未发生担保付款；媒体称其 $5,000 亿芯片融资计划兜底范围收窄（待验证）", th: "首笔担保代偿或敞口环比继续扩大", st: "新增", tone: "bad" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "AI 相关投资级发债规模 (大云)", val: "约 $3,250 亿 (2026 年内) / 2027E $4,100 亿 (大摩)", chg: "新增常驻跟踪；占公司债发行 15%，约为去年两倍，某投资级指数年内约 -1.9%", th: "发行放量叠加大厂 IG 利差走阔", st: "供给压力", tone: "warn" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "AI 公司表外承诺总量 (欧央行口径)", val: "表外承诺及担保约 $4.8 万亿 / 表内负债约 $2 万亿 (截至 11/30 披露)", chg: "新增常驻跟踪；表外承诺一年增至三倍以上，表内负债增超 50%（谷歌/Meta/Anthropic/微软/亚马逊/甲骨文/英伟达/博通）", th: "下次披露继续大幅扩张或出现首笔担保代偿", st: "警戒", tone: "bad" },
+        { tier: "第一层 · 宏观与信用", group: "第一层", name: "美国高收益债利差 (大盘)", val: "3.46% (12/17)", chg: "新增常驻跟踪；单日 -33bp 为年内最大收窄，年内仍走阔 80bp（12/15 年内高点 3.82%）", th: "重回 3.82% 年内高点，或大盘走阔而 AI 信用独自平静（背离）", st: "修复", tone: "warn" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "GPU 综合租金 (B300 / B200 / H100)", val: "$9.00 / $7.54 / $3.19 (12/18)", chg: "7 日 -0.3% / -1.8% / +0.3%；30 日 +20.5% / +8.6% / +6.0%", th: "B200 < $5.50 远期锚 / $3.00 盈亏线", st: "高位走平", tone: "warn" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "Silicon Data Token 均价 (SDLLMTK)", val: "$0.9453 / 百万 (12/17)", chg: "单日 -3.0%，7 日 +11.4%，30 日 +19.1%（11/30 低点 $0.5833）", th: "≥$3 高价模型占比回落", st: "稳健", tone: "ok" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "Ramp 企业 Token 指数", val: "276.6 (12/11)", chg: "周环比 +4.4% / 4 周 +13.3%（ANT 60.6%）", th: "企业周度用量连续转负", st: "稳健", tone: "ok" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "算力租赁合同可撤销性 (Evercore·SpaceX 算力)", val: "2027 年底 10GW 容量中仅 1.36GW 已签约 (12/19)", chg: "新增常驻跟踪；大合同均可提前 90 天取消；Anthropic 完全退出 EBITDA -19%，价格重置至 $25/W 则 -32%", th: "2027/4、6 月首批退出窗口出现大客户退租或重新议价", st: "观察", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "存储现货 vs 合约 (TLC / DDR5 / 美光 GM)", val: "TLC -51.6% / DDR5 $51.33 (12/18) / GM 87%", chg: "DDR5 单日 -1.28%；花旗：2 月季 DRAM +3%、NAND -8%，27Q2 DRAM -3%", th: "毛利破 85% 或合约全面转负", st: "分化", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "JPM CoWoS 需求修正 (26–28E)", val: "-4% / -5% / -6% (12/18)", chg: "2025Q1 来首次下调（NV -11% / OSAT -29%）", th: "2028 供需平衡后产能滑坡", st: "警戒", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "ERCOT Batch Zero 审计结构", val: "72.8GW 基荷 / 107.3GW 延半年 (12/17)", chg: "95% 过审排雷，研究负荷延至 2027/10/8", th: "延迟 >6 月触发大厂退租", st: "分化", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "北美规划数据中心容量可信度 (伯恩斯坦)", val: "586GW 中 34%（约 199GW）可信 / 运营中约 58GW (12/19)", chg: "新增常驻跟踪；新云与前矿企在线 <5GW vs 宣布 >60GW；Nscale 8GW 园区停工", th: "可信比例下修或大型园区停工增多", st: "警戒", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "SPX 净 GEX / NAAIM 主动仓位", val: "-$250 亿/1% / 47.13 (12/18)", chg: "负伽马大幅收窄；主动仓位 2025/4 来新低", th: "四巫日后 T+1 脱锚回踩", st: "观察", tone: "neu" }
+      ];
+
+      const CALENDAR = [
+        { date: "2026-12-21 下周一", prio: "高", cls: "prio-hi", pill: "pill-warn", title: "ANT 正式入指纳指 100 生效", body: "Anthropic 以 Fast Entry 于开盘前生效纳入纳指 100，CoreWeave 等 5 家移出；检验四巫日后无机械买盘护航的承接与 CRWV 被动卖压；美光同日起可自主动用 $520 亿回购额度。" },
+        { date: "2026-12-22 下周二", prio: "高", cls: "prio-hi", pill: "pill-warn", title: "众院表决 AI OVERWATCH & 韩电资金", body: "美国众院拟单独表决 H.R.6875 (AI OVERWATCH)（排期待公开确认），观察单独版 MATCH (H.R.8170) 动向；韩国对美电力第二笔 $76 亿到位。" },
+        { date: "2026-12-23 下周三", prio: "极高", cls: "prio-top", pill: "pill-bad", title: "美国 11 月核心 PCE & 脱锚首周", body: "美国 11 月核心 PCE 发布 + 四巫日脱锚后首周检验反弹成色与 10Y 美债 5.0% 红线攻防。" },
+        { date: "2026-12 月底", prio: "高", cls: "prio-hi", pill: "pill-warn", title: "养老金收官 + 监管窗口 + 1/1 HBM 价格重置", body: "1/1 HBM 价格重置检验美光指引与 HBM4 交叉进度；美股养老金月末再平衡（高盛估值已由 $630 亿降至 $320 亿）；商务部“入华变砖”与 BIS 远程访问规则（OIRA 审查中）随时落地；NDAA 芯片条款须在 2027/1/3 本届国会结束前挽救；Grok 4.8 发布。" },
+        { date: "2027-01-06", prio: "中高", cls: "", pill: "pill-neu", title: "CES 2027 黄仁勋主题演讲", body: "验证 Rubin Ultra 提前量产 NVL576 与 Feynman 架构路线图传闻，观察英伟达硬件周期定调。" },
+        { date: "2027-01-08 至 01-11", prio: "高", cls: "prio-hi", pill: "pill-warn", title: "三星 4Q26 初报与股东回报", body: "检验三星电子 4Q26 初步业绩、HBM4 放量进度以及潜在提前公布的股东回报（TSR）催化。" },
+        { date: "2027-01-27 至 1 月底", prio: "极高", cls: "prio-top", pill: "pill-bad", title: "FOMC 议息 + 大云四季报 + 听证会", body: "美联储决议（定价 80%+ 再加 25bp）+ 北美大云 Q4 财报与 2027/28 Capex 官方指引 + 参院传唤英伟达董事长听证会。" }
+      ];
+
+      /* =========================================================
+         工具函数与暖米白防溢出 Tooltip
+         ========================================================= */
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      const tipEl = document.getElementById("chart-tip");
+      function posTip(e) {
+        const cx = e.clientX || (e.touches && e.touches[0] && e.touches[0].clientX) || 0;
+        const cy = e.clientY || (e.touches && e.touches[0] && e.touches[0].clientY) || 0;
+        const tw = tipEl.offsetWidth || 250;
+        const th = tipEl.offsetHeight || 70;
+        let left = cx + 14;
+        let top = cy - th - 10;
+        if (left + tw > window.innerWidth - 10) left = cx - tw - 14;
+        if (left < 10) left = 10;
+        if (top < 10) top = cy + 16;
+        tipEl.style.left = left + "px";
+        tipEl.style.top = top + "px";
+      }
+
+      function bindTips(root) {
+        root.querySelectorAll("[data-tip]").forEach(el => {
+          el.style.cursor = "pointer";
+          el.addEventListener("mouseenter", e => {
+            tipEl.innerHTML = el.getAttribute("data-tip");
+            tipEl.style.display = "block";
+            posTip(e);
+          });
+          el.addEventListener("mousemove", posTip);
+          el.addEventListener("click", e => {
+            e.stopPropagation();
+            tipEl.innerHTML = el.getAttribute("data-tip");
+            tipEl.style.display = "block";
+            posTip(e);
+          });
+          el.addEventListener("mouseleave", () => { tipEl.style.display = "none"; });
+        });
+      }
+      document.addEventListener("click", () => { tipEl.style.display = "none"; });
+
+      document.querySelectorAll(".qnav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.dataset.target);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* =========================================================
+         渲染 5 张 KPI 卡 & 一、四步传导链
+         ========================================================= */
+      document.getElementById("kpi-grid").innerHTML = KPIS.map(k => `
+        <div class="card kpi-card tone-${k.tone}">
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="kpi-val tone-${k.tone}">${esc(k.val)}</div>
+          <div><span class="pill pill-${k.tone}">${esc(k.pill)}</span></div>
+        </div>
+      `).join("");
+
+      document.getElementById("chain-grid").innerHTML = CHAIN.map(c => `
+        <div class="step-card tone-${c.tone} open">
+          <button type="button" class="step-head" aria-expanded="true">
+            <div class="step-top">
+              <span class="step-title">${esc(c.step)}</span>
+              <span class="pill pill-${c.tone}">${esc(c.badge)}</span>
+            </div>
+            <p class="step-summary">${(() => { const s = String(c.summary || ""); const mm = s.match(/^(本期边际：[^。]*。)([\s\S]*)$/); return mm ? `<strong class="sum-lead">${esc(mm[1])}</strong>${esc(mm[2])}` : esc(s); })()}</p>
+            <span class="step-toggle">▾ 收起明细</span>
+          </button>
+          <div class="step-body"><div class="ev-head">证据与边际变化（前值 → 现值）</div>${c.rows.map(r => `
+            <div class="ev">
+              <div class="ev-top"><span class="ev-dim">${esc(r.dim)}</span><span class="pill pill-${r.t}">${esc(r.m)}</span></div>
+              <div class="ev-ind">${esc(r.ind)}</div>
+              <div class="ev-val">${r.prev ? esc(r.prev) + " → " : ""}<b>${esc(r.now)}</b></div>
+              <div class="ev-read">${esc(r.read)}</div>
+            </div>`).join("")}</div>
+        </div>
+      `).join("");
+
+      function syncChainAllBtn() {
+        const cards = Array.from(document.querySelectorAll(".step-card"));
+        document.getElementById("btn-chain-all").textContent =
+          cards.some(c => c.classList.contains("open")) ? "全部收起传导链" : "全部展开传导链";
+      }
+
+      document.querySelectorAll(".step-head").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = btn.parentElement;
+          const isOpen = card.classList.toggle("open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          btn.querySelector(".step-toggle").textContent = isOpen ? "▾ 收起明细" : "▸ 展开明细";
+          syncChainAllBtn();
+        });
+      });
+
+      document.getElementById("btn-chain-all").addEventListener("click", () => {
+        const cards = Array.from(document.querySelectorAll(".step-card"));
+        const anyOpen = cards.some(c => c.classList.contains("open"));
+        cards.forEach(c => {
+          c.classList.toggle("open", !anyOpen);
+          const head = c.querySelector(".step-head");
+          head.setAttribute("aria-expanded", !anyOpen ? "true" : "false");
+          head.querySelector(".step-toggle").textContent = !anyOpen ? "▾ 收起明细" : "▸ 展开明细";
+        });
+        syncChainAllBtn();
+      });
+
+      /* 阅后即焚联动 */
+      let burnHidden = false;
+      function setBurn(hidden) {
+        burnHidden = hidden;
+        document.getElementById("burn-card").classList.toggle("hidden", burnHidden);
+        document.getElementById("burn-placeholder").style.display = burnHidden ? "block" : "none";
+        document.getElementById("btn-burn-top").textContent = burnHidden ? "阅后即焚：显示筹码栏" : "阅后即焚：隐藏筹码栏";
+        showToast(burnHidden ? "已隐藏「阅后即焚」短线筹码栏" : "已恢复显示短线筹码栏");
+      }
+      document.getElementById("btn-burn-top").addEventListener("click", () => setBurn(!burnHidden));
+      document.getElementById("btn-burn-inner").addEventListener("click", () => setBurn(true));
+
+      /* =========================================================
+         2A. 五年期 CDS 走势（2026-01 至 12-15）
+         ========================================================= */
+      (function render2A() {
+        const dates = ["26/01", "26/02", "26/04", "26/05", "26/07", "26/08", "26/10", "26/11", "12/11峰", "12/15"];
+        const sb = [285, 305, 320, 340, 375, 410, 460, 530, 582, 598];
+        const orcl = [143, 155, 172, 185, 215, 245, 265, 340, 400, 376];
+        const ig = [46, 47, 48, 49, 51, 52, 54, 56, 58, 58];
+
+        const W = 560, H = 264, pad = { t: 24, r: 96, b: 30, l: 42 };
+        const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, maxY = 650;
+        const x = i => pad.l + (i / (dates.length - 1)) * iw;
+        const y = v => pad.t + ih - (v / maxY) * ih;
+
+        let svg = "";
+        [0, 150, 300, 450, 600].forEach(v => {
+          const yy = y(v);
+          const isWarn = v === 300;
+          svg += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="${isWarn ? "#b83227" : "#ece8de"}" stroke-width="${isWarn ? 1.2 : 1}" stroke-dasharray="${isWarn ? "4,3" : "3,3"}"/>`;
+          svg += `<text x="${pad.l - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${isWarn ? "#b83227" : "#6b6860"}" font-family="monospace">${v}</text>`;
+        });
+        svg += `<text x="${W - pad.r - 4}" y="${(y(300) - 5).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#b83227">300bp 警戒线</text>`;
+
+        dates.forEach((d, i) => {
+          if (i % 2 === 0 || i === dates.length - 1) {
+            svg += `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.2" fill="#6b6860" font-family="monospace">${d}</text>`;
+          }
+        });
+
+        const pathOf = arr => arr.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+        svg += `<path d="${pathOf(sb)}" fill="none" stroke="#b83227" stroke-width="2.3"/>`;
+        svg += `<path d="${pathOf(orcl)}" fill="none" stroke="#c27803" stroke-width="2.3"/>`;
+        svg += `<path d="${pathOf(ig)}" fill="none" stroke="#1d6f52" stroke-width="1.9" stroke-dasharray="5,3"/>`;
+
+        dates.forEach((d, i) => {
+          const tip = `<strong>${esc(d)} · 5Y CDS</strong><br>软银：<strong>${sb[i]}bp</strong><br>甲骨文：<strong>${orcl[i]}bp</strong><br>大厂 IG 基准：<strong>${ig[i]}bp</strong>`;
+          svg += `<circle data-tip='${tip}' cx="${x(i).toFixed(1)}" cy="${y(sb[i]).toFixed(1)}" r="3.6" fill="#b83227" stroke="#fff" stroke-width="1.1"/>`;
+          svg += `<circle data-tip='${tip}' cx="${x(i).toFixed(1)}" cy="${y(orcl[i]).toFixed(1)}" r="3.6" fill="#c27803" stroke="#fff" stroke-width="1.1"/>`;
+          svg += `<circle data-tip='${tip}' cx="${x(i).toFixed(1)}" cy="${y(ig[i]).toFixed(1)}" r="3" fill="#1d6f52" stroke="#fff" stroke-width="1"/>`;
+        });
+
+        svg += `<text x="${x(8).toFixed(1)}" y="${(y(400) - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#c27803">峰 400</text>`;
+        svg += `<text x="${W - pad.r + 6}" y="${(y(598) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#b83227">软银 598bp</text>`;
+        svg += `<text x="${W - pad.r + 6}" y="${(y(376) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#c27803">甲骨文 376bp</text>`;
+        svg += `<text x="${W - pad.r + 6}" y="${(y(58) + 4).toFixed(1)}" font-size="9.5" font-weight="700" fill="#1d6f52">大厂 IG 58bp</text>`;
+
+        const box = document.getElementById("chart-2a");
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:420px;height:auto;display:block;">${svg}</svg>`;
+        bindTips(box);
+      })();
+
+      /* =========================================================
+         2B. AI 融资成本阶梯图（YTM% / G 利差 bp 切换）
+         ========================================================= */
+      const FIN_TIERS = [
+        { name: "10Y 美债基准", ytm: 4.98, g: 0, col: "#6b6860", note: "12/18 收盘 4.98%，距 5.0% 红线 2bp（各档 G 利差为 12/16 实盘）" },
+        { name: "亚马逊 BLKPRL", ytm: 6.56, g: 185, col: "#1d6f52", note: "第一档 · 大厂兜底锚" },
+        { name: "谷歌 CIFR/WULF", ytm: 7.25, g: 254, col: "#1d6f52", note: "第一档 · 7.17%–7.33% 稳固" },
+        { name: "Meta CLSPRK", ytm: 8.63, g: 391, col: "#2b547e", note: "第一档 · 12/16 涨 +0.44 点" },
+        { name: "甲骨文 YNDRDC", ytm: 11.74, g: 702, col: "#a6600b", note: "第二档 · 12/16 初现修复" },
+        { name: "软银 SECMOS", ytm: 11.88, g: 716, col: "#a6600b", note: "第二档 · 12/16 涨 +0.36 点" },
+        { name: "英伟达 TRACTD", ytm: 12.02, g: 730, col: "#b83227", note: "第二档 · 逆势破 12%（未计 12/17 听证会）" },
+        { name: "CRWV 无担保 '31", ytm: 16.32, g: 1160, col: "#b83227", note: "第三档 · 较 12/15 峰值 1,213bp 止血" }
+      ];
+
+      function render2B(mode) {
+        const isYtm = mode === "ytm";
+        document.getElementById("sub-2b").textContent = isYtm
+          ? "竖向虚线：8.5% 大厂传染线 ｜ 13.0% 跨层传染线（基准 10Y 美债 4.98%）"
+          : "12/16 BondTerminal G 利差（bp）｜ 虚线：400bp 警戒 / 1,000bp 违约定价线";
+
+        const W = 560, H = 264, padL = 122, padR = 64, padT = 12, padB = 26;
+        const iw = W - padL - padR, ih = H - padT - padB;
+        const maxV = isYtm ? 18.0 : 1300;
+        const xVal = v => padL + (v / maxV) * iw;
+        const rowH = ih / FIN_TIERS.length;
+
+        let svg = "";
+        const refs = isYtm
+          ? [{ v: 8.5, lbl: "8.5% 大厂传染线", col: "#a6600b" }, { v: 13.0, lbl: "13.0% 跨层线", col: "#b83227" }]
+          : [{ v: 400, lbl: "400bp 警戒", col: "#a6600b" }, { v: 1000, lbl: "1,000bp 困境区", col: "#b83227" }];
+
+        refs.forEach(r => {
+          const xx = xVal(r.v);
+          svg += `<line x1="${xx.toFixed(1)}" y1="${padT - 2}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="${r.col}" stroke-width="1.2" stroke-dasharray="3,3"/>`;
+          svg += `<text x="${xx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.2" font-weight="600" fill="${r.col}" font-family="monospace">${r.lbl}</text>`;
+        });
+
+        FIN_TIERS.forEach((d, i) => {
+          const val = isYtm ? d.ytm : d.g;
+          const y = padT + i * rowH + 5, bh = rowH - 10;
+          const bw = Math.max(3, (val / maxV) * iw);
+          const lbl = isYtm ? d.ytm.toFixed(2) + "%" : d.g + "bp";
+          const tip = `<strong>${esc(d.name)}</strong><br>YTM：<strong>${d.ytm.toFixed(2)}%</strong> ｜ G 利差：<strong>${d.g}bp</strong><br>${esc(d.note)}`;
+          svg += `
+            <g data-tip='${tip}'>
+              <text x="${padL - 8}" y="${(y + bh / 2 + 3.5).toFixed(1)}" text-anchor="end" font-size="10.2" fill="#1a1917">${esc(d.name)}</text>
+              <rect x="${padL}" y="${y.toFixed(1)}" width="${iw}" height="${bh.toFixed(1)}" rx="3" fill="#efece4"/>
+              <rect x="${padL}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${d.col}"/>
+              <text x="${(padL + bw + 6).toFixed(1)}" y="${(y + bh / 2 + 3.5).toFixed(1)}" font-size="10" font-weight="700" fill="${d.col}" font-family="monospace">${lbl}</text>
+            </g>`;
+        });
+
+        const box = document.getElementById("chart-2b");
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:420px;height:auto;display:block;">${svg}</svg>`;
+        bindTips(box);
+      }
+      render2B("ytm");
+      document.querySelectorAll("#tabs-2b .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#tabs-2b .seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          render2B(btn.dataset.mode);
+        });
+      });
+
+      /* =========================================================
+         2C. 大厂核心玩家资本开支（2026E vs 2027E）
+         ========================================================= */
+      (function render2C() {
+        const data = [
+          { name: "AWS", v26: 220, v27: 310, lbl27: "$310B+", note: "买方看 2027 显著高于 $220B" },
+          { name: "MSFT", v26: 170, v27: 215, lbl27: "$215B", note: "2027 唯一保持正 FCF 大云" },
+          { name: "Meta", v26: 145, v27: 185, lbl27: "$185B", note: "盘面已交易 2028 传砍 1/3 预算" },
+          { name: "GOOGL", v26: 125, v27: 165, lbl27: "$165B", note: "表外承诺超 $1T 居首" },
+          { name: "ORCL", v26: 65, v27: 93, lbl27: "$93B", note: "FY27 指引 $90–95B" }
+        ];
+        const W = 560, H = 250, pad = { t: 28, r: 16, b: 30, l: 42 };
+        const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, maxY = 350;
+        const y = v => pad.t + ih - (v / maxY) * ih;
+        const step = iw / data.length, bw = 24;
+
+        let svg = "";
+        [0, 100, 200, 300].forEach(v => {
+          const yy = y(v);
+          svg += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="#ece8de" stroke-dasharray="3,3"/>`;
+          svg += `<text x="${pad.l - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#6b6860" font-family="monospace">$${v}B</text>`;
+        });
+
+        svg += `<rect x="${pad.l}" y="6" width="9" height="9" rx="1.5" fill="#9fb6cc"/><text x="${pad.l + 13}" y="14" font-size="9.5" fill="#6b6860">2026E</text>`;
+        svg += `<rect x="${pad.l + 62}" y="6" width="9" height="9" rx="1.5" fill="#2b547e"/><text x="${pad.l + 75}" y="14" font-size="9.5" font-weight="600" fill="#1a1917">2027E</text>`;
+
+        data.forEach((d, i) => {
+          const cx = pad.l + i * step + step / 2;
+          const x1 = cx - bw - 2, x2 = cx + 2;
+          const tip = `<strong>${esc(d.name)} 资本开支</strong><br>2026E：$${d.v26}B<br>2027E：<strong>${esc(d.lbl27)}</strong><br>${esc(d.note)}`;
+          svg += `
+            <g data-tip='${tip}'>
+              <rect x="${x1.toFixed(1)}" y="${y(d.v26).toFixed(1)}" width="${bw}" height="${(pad.t + ih - y(d.v26)).toFixed(1)}" rx="2.5" fill="#9fb6cc"/>
+              <text x="${(x1 + bw / 2).toFixed(1)}" y="${(y(d.v26) - 4).toFixed(1)}" text-anchor="middle" font-size="9" fill="#6b6860" font-family="monospace">${d.v26}</text>
+              <rect x="${x2.toFixed(1)}" y="${y(d.v27).toFixed(1)}" width="${bw}" height="${(pad.t + ih - y(d.v27)).toFixed(1)}" rx="2.5" fill="#2b547e"/>
+              <text x="${(x2 + bw / 2).toFixed(1)}" y="${(y(d.v27) - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2b547e" font-family="monospace">${d.v27}${d.name === "AWS" ? "+" : ""}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a1917">${esc(d.name)}</text>
+            </g>`;
+        });
+
+        const box = document.getElementById("chart-2c");
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:410px;height:auto;display:block;">${svg}</svg>`;
+        bindTips(box);
+      })();
+
+      /* =========================================================
+         2D. 存储 60 日双向撕裂 / ERCOT 180GW 结构（双视图）
+         ========================================================= */
+      function render2D(view) {
+        const box = document.getElementById("chart-2d");
+        const titleEl = document.getElementById("title-2d");
+        const subEl = document.getElementById("sub-2d");
+        const footEl = document.getElementById("foot-2d");
+
+        if (view === "mem") {
+          titleEl.textContent = "2D. 存储 60 日双向撕裂";
+          subEl.textContent = "红条向左为现货/新预期跌幅（%），绿条向右为合约 ASP 与盈利韧性";
+          footEl.innerHTML = "<strong>盈利锚：</strong>美光 Q1 毛利率稳守 <strong>87.0%</strong>（Q2 指引 ~87%），但 DDR5 颗粒现货 12/18 续跌至 <strong>$51.33</strong>，叠加花旗 27Q2 DRAM 转负，美光 12/18 收跌 6.2%。";
+
+          const data = [
+            { name: "美光 Q1 NAND ASP", v: 21.0, lbl: "+21.0%", note: "合约端提价强劲" },
+            { name: "服务器 DRAM/HBM 合约", v: 12.5, lbl: "+12.5%", note: "季度合约仍维持两位数上涨" },
+            { name: "美光 Q1 DRAM ASP", v: 10.0, lbl: "+10.0%", note: "数据中心需求主导" },
+            { name: "花旗 27Q2 DRAM 合约", v: -3.0, lbl: "-3.0%", note: "因对华限制首次调负" },
+            { name: "DDR5 16G 颗粒现货", v: -16.5, lbl: "-16.5%", note: "由 $61.50 跌至 $51.33（TrendForce 12/18）" },
+            { name: "DDR4 8Gb 现货", v: -15.0, lbl: "-15.0%", note: "消费端疲软拖累" },
+            { name: "32GB DDR5 模组现货", v: -37.0, lbl: "-37.0%", note: "服务器模组现货承压" },
+            { name: "TLC NAND 现货", v: -51.6, lbl: "-51.6%", note: "消费级 NAND 跌幅最深" }
+          ];
+          const W = 560, H = 250, padL = 148, padR = 46, padT = 8, padB = 24;
+          const iw = W - padL - padR, ih = H - padT - padB;
+          const minV = -58, maxV = 28, range = maxV - minV;
+          const xVal = v => padL + ((v - minV) / range) * iw;
+          const x0 = xVal(0), rowH = ih / data.length;
+
+          let svg = "";
+          [-50, -25, 0, 20].forEach(v => {
+            const xx = xVal(v);
+            svg += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="${v === 0 ? "#6b6860" : "#ece8de"}" stroke-width="${v === 0 ? 1.2 : 1}" stroke-dasharray="${v === 0 ? "" : "3,3"}"/>`;
+            svg += `<text x="${xx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#6b6860" font-family="monospace">${v > 0 ? "+" + v : v}%</text>`;
+          });
+
+          data.forEach((d, i) => {
+            const y = padT + i * rowH + 4, bh = rowH - 8;
+            const isNeg = d.v < 0;
+            const bx = isNeg ? xVal(d.v) : x0;
+            const bw = Math.max(3, Math.abs(xVal(d.v) - x0));
+            const col = isNeg ? "#b83227" : "#1d6f52";
+            const tx = isNeg ? bx - 5 : bx + bw + 5;
+            const anchor = isNeg ? "end" : "start";
+            const tip = `<strong>${esc(d.name)}</strong><br>变动：<strong>${esc(d.lbl)}</strong><br>${esc(d.note)}`;
+            svg += `
+              <g data-tip='${tip}'>
+                <text x="${padL - 8}" y="${(y + bh / 2 + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#1a1917">${esc(d.name)}</text>
+                <rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${col}"/>
+                <text x="${tx.toFixed(1)}" y="${(y + bh / 2 + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="700" fill="${col}" font-family="monospace">${esc(d.lbl)}</text>
+              </g>`;
+          });
+          box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:410px;height:auto;display:block;">${svg}</svg>`;
+          bindTips(box);
+        } else {
+          titleEl.textContent = "2D. ERCOT 180GW 审计结构（总审核 191.3GW）";
+          subEl.textContent = "上：362 项总审核堆叠结构 ｜ 下：重点矿企/算力园区基荷核验（GW）";
+          footEl.innerHTML = "<strong>结构拆解：</strong>基荷 <strong>72.8GW</strong>（24.5GW 已通电 + 48.3GW 入规划）可立即签租；<strong>107.3GW</strong> 研究负荷延 182 天至 2027/10/8；仅 11.2GW (5%) 淘汰。";
+
+          const W = 560, H = 250;
+          const total = 191.3;
+          const segs = [
+            { name: "已通电基荷", gw: 24.5, col: "#1d6f52", note: "110 项已实质通电" },
+            { name: "已入规划基荷", gw: 48.3, col: "#2b547e", note: "98 项纳入基荷规划（合计 72.8GW）" },
+            { name: "研究负荷 (延至 27/10/8)", gw: 107.3, col: "#a6600b", note: "136 项推迟 182 天" },
+            { name: "取消资格", gw: 11.2, col: "#b83227", note: "18 项淘汰（淘汰率 5%）" }
+          ];
+          let svg = `<text x="16" y="18" font-size="10.5" font-weight="700" fill="#1a1917">总审核 191.3GW 分配结构</text>`;
+          let curX = 16;
+          const barW = W - 32;
+          segs.forEach(s => {
+            const w = (s.gw / total) * barW;
+            const tip = `<strong>${esc(s.name)}</strong><br>容量：<strong>${s.gw} GW</strong><br>${esc(s.note)}`;
+            svg += `<rect data-tip='${tip}' x="${curX.toFixed(1)}" y="28" width="${w.toFixed(1)}" height="28" fill="${s.col}" stroke="#fff" stroke-width="1"/>`;
+            if (w > 46) {
+              svg += `<text x="${(curX + w / 2).toFixed(1)}" y="46" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="monospace">${s.gw}GW</text>`;
+            }
+            curX += w;
+          });
+          // 图例
+          let lx = 16;
+          segs.forEach(s => {
+            svg += `<rect x="${lx}" y="66" width="8" height="8" rx="1.5" fill="${s.col}"/><text x="${lx + 11}" y="73" font-size="9.2" fill="#6b6860">${esc(s.name)}</text>`;
+            lx += s.name.length * 9 + 34;
+          });
+
+          // 下半部：重点园区核验条
+          svg += `<line x1="16" y1="88" x2="${W - 16}" y2="88" stroke="#efece4"/>`;
+          svg += `<text x="16" y="106" font-size="10.5" font-weight="700" fill="#1a1917">重点算力园区基荷锁定情况</text>`;
+          const parks = [
+            { name: "Galaxy (Helios)", gw: 1.63, col: "#1d6f52" },
+            { name: "Cipher Mining", gw: 1.10, col: "#2b547e" },
+            { name: "Hut 8", gw: 1.00, col: "#2b547e" },
+            { name: "CleanSpark", gw: 0.585, col: "#a6600b" }
+          ];
+          parks.forEach((p, i) => {
+            const y = 118 + i * 31, bw = (p.gw / 1.8) * (W - 210);
+            const tip = `<strong>${esc(p.name)}</strong><br>锁定基荷：<strong>${p.gw >= 1 ? p.gw.toFixed(2) + " GW" : Math.round(p.gw * 1000) + " MW"}</strong>`;
+            svg += `
+              <g data-tip='${tip}'>
+                <text x="122" y="${y + 13}" text-anchor="end" font-size="10.2" fill="#1a1917">${esc(p.name)}</text>
+                <rect x="130" y="${y + 2}" width="${W - 210}" height="15" rx="3" fill="#efece4"/>
+                <rect x="130" y="${y + 2}" width="${bw.toFixed(1)}" height="15" rx="3" fill="${p.col}"/>
+                <text x="${(130 + bw + 7).toFixed(1)}" y="${y + 13}" font-size="10" font-weight="700" fill="${p.col}" font-family="monospace">${p.gw >= 1 ? p.gw.toFixed(2) + " GW" : "585 MW"}</text>
+              </g>`;
+          });
+          box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:410px;height:auto;display:block;">${svg}</svg>`;
+          bindTips(box);
+        }
+      }
+      render2D("mem");
+      document.querySelectorAll("#tabs-2d .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#tabs-2d .seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          render2D(btn.dataset.view);
+        });
+      });
+
+      /* =========================================================
+         2E. 摩根大通 2026–2028 CoWoS 下修（千片晶圆）
+         ========================================================= */
+      (function render2E() {
+        const data = [
+          { name: "英伟达合计", v26: 690, v27: 1190, v28: 1605, rev: "-5% / -4% / -11%", note: "台积电内 -3%/-2%/-6%；非台积电 OSAT -30%/-17%/-29%", tone: "#b83227" },
+          { name: "博通 Broadcom", v26: 250, v27: 432, v28: 640, rev: "0% / +3% / +4%", note: "逆势上修，定制 ASIC 份额抬升", tone: "#1d6f52" },
+          { name: "AMD", v26: 95, v27: 355, v28: 570, rev: "0% / -7% / -3%", note: "Venice CPU 需求构成支撑", tone: "#a6600b" }
+        ];
+        const W = 560, H = 250, pad = { t: 30, r: 18, b: 40, l: 44 };
+        const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, maxY = 1800;
+        const y = v => pad.t + ih - (v / maxY) * ih;
+        const step = iw / data.length, bw = 26;
+
+        let svg = "";
+        [0, 450, 900, 1350, 1800].forEach(v => {
+          const yy = y(v);
+          svg += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="#ece8de" stroke-dasharray="3,3"/>`;
+          svg += `<text x="${pad.l - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#6b6860" font-family="monospace">${v}</text>`;
+        });
+
+        svg += `<rect x="${pad.l}" y="6" width="9" height="9" rx="1.5" fill="#b4c6d8"/><text x="${pad.l + 13}" y="14" font-size="9.5" fill="#6b6860">2026E</text>`;
+        svg += `<rect x="${pad.l + 58}" y="6" width="9" height="9" rx="1.5" fill="#2b547e"/><text x="${pad.l + 71}" y="14" font-size="9.5" fill="#6b6860">2027E</text>`;
+        svg += `<rect x="${pad.l + 116}" y="6" width="9" height="9" rx="1.5" fill="#1a1917"/><text x="${pad.l + 129}" y="14" font-size="9.5" font-weight="600" fill="#1a1917">2028E (k wafer)</text>`;
+
+        data.forEach((d, i) => {
+          const cx = pad.l + i * step + step / 2;
+          const x1 = cx - bw * 1.5 - 3, x2 = cx - bw * 0.5, x3 = cx + bw * 0.5 + 3;
+          const tip = `<strong>${esc(d.name)} CoWoS 需求</strong><br>26E/27E/28E：<strong>${d.v26} / ${d.v27} / ${d.v28} k</strong><br>修正：<strong>${esc(d.rev)}</strong><br>${esc(d.note)}`;
+          svg += `
+            <g data-tip='${tip}'>
+              <rect x="${x1.toFixed(1)}" y="${y(d.v26).toFixed(1)}" width="${bw}" height="${(pad.t + ih - y(d.v26)).toFixed(1)}" rx="2.5" fill="#b4c6d8"/>
+              <rect x="${x2.toFixed(1)}" y="${y(d.v27).toFixed(1)}" width="${bw}" height="${(pad.t + ih - y(d.v27)).toFixed(1)}" rx="2.5" fill="#2b547e"/>
+              <rect x="${x3.toFixed(1)}" y="${y(d.v28).toFixed(1)}" width="${bw}" height="${(pad.t + ih - y(d.v28)).toFixed(1)}" rx="2.5" fill="#1a1917"/>
+              <text x="${(x3 + bw / 2).toFixed(1)}" y="${(y(d.v28) - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a1917" font-family="monospace">${d.v28}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1917">${esc(d.name)}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${d.tone}" font-family="monospace">${esc(d.rev)}</text>
+            </g>`;
+        });
+
+        const box = document.getElementById("chart-2e");
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:410px;height:auto;display:block;">${svg}</svg>`;
+        bindTips(box);
+      })();
+
+      /* =========================================================
+         2F. LLM Token 价格（SDLLMTK 双段精准复刻）
+         ========================================================= */
+      (function render2F() {
+        const est = [
+          { t: 0, v: 1.05, d: "25/12/01" },
+          { t: 6, v: 1.12, d: "25/12/22" },
+          { t: 15, v: 1.78, d: "26/02/01" },
+          { t: 23, v: 1.26, d: "26/03/02" },
+          { t: 33, v: 1.54, d: "26/04/05" },
+          { t: 42, v: 1.84, d: "26/05/08" },
+          { t: 49, v: 2.06, d: "26/06/02 (年中高位)" },
+          { t: 56, v: 1.66, d: "26/06/28" },
+          { t: 64, v: 1.48, d: "26/07/26" },
+          { t: 70, v: 1.03, d: "26/08/18" },
+          { t: 78, v: 0.99, d: "26/09/16" },
+          { t: 84, v: 0.96, d: "26/10/10" },
+          { t: 92, v: 0.80, d: "26/11/16" }
+        ];
+        const off = [
+          { t: 92, v: 0.80, d: "26/11/17" },
+          { t: 94.5, v: 0.63, d: "26/11/24" },
+          { t: 96, v: 0.5833, d: "26/11/30 (触底)" },
+          { t: 98, v: 0.79, d: "26/12/08" },
+          { t: 100, v: 0.9748, d: "26/12/16 (最新)" }
+        ];
+
+        const W = 560, H = 250, pad = { t: 28, r: 22, b: 28, l: 42 };
+        const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+        const minY = 0.4, maxY = 2.25;
+        const x = t => pad.l + (t / 100) * iw;
+        const y = v => pad.t + ih - ((v - minY) / (maxY - minY)) * ih;
+
+        let svg = "";
+        const hlX = x(92), hlW = x(100) - x(92) + 8;
+        svg += `<rect x="${hlX.toFixed(1)}" y="${pad.t}" width="${hlW.toFixed(1)}" height="${ih}" fill="#e8f1fb" rx="2"/>`;
+
+        [0.5, 1.0, 1.5, 2.0].forEach(v => {
+          const yy = y(v);
+          svg += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${W - pad.r}" y2="${yy.toFixed(1)}" stroke="#ece8de"/>`;
+          svg += `<text x="${pad.l - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#6b6860" font-family="monospace">$${v.toFixed(1)}</text>`;
+        });
+
+        [
+          { t: 0, l: "25/12" }, { t: 16.5, l: "26/02" }, { t: 33, l: "26/04" },
+          { t: 49.5, l: "26/06" }, { t: 66, l: "26/08" }, { t: 82.5, l: "26/10" }, { t: 98, l: "26/12" }
+        ].forEach(tk => {
+          svg += `<text x="${x(tk.t).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#6b6860" font-family="monospace">${tk.l}</text>`;
+        });
+
+        const dEst = est.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+        const dOff = off.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+        svg += `<path d="${dEst}" fill="none" stroke="#6c869c" stroke-width="2" stroke-dasharray="6,4"/>`;
+        svg += `<path d="${dOff}" fill="none" stroke="#1d4587" stroke-width="2.6"/>`;
+
+        est.forEach(p => {
+          const tip = `<strong>SDLLMTK（官方长图估读）</strong><br>日期：${esc(p.d)}<br>均价：<strong>$${p.v.toFixed(2)}/百万</strong>`;
+          svg += `<circle data-tip='${tip}' cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p.v === 2.06 ? 4.2 : 3}" fill="${p.v === 2.06 ? "#6c869c" : "transparent"}" stroke="${p.v === 2.06 ? "#fff" : "transparent"}" stroke-width="1.2"/>`;
+        });
+        off.forEach(p => {
+          const tip = `<strong>SDLLMTK（官方日值）</strong><br>日期：${esc(p.d)}<br>均价：<strong>$${p.v.toFixed(4)}/百万</strong>`;
+          const isKey = p.v === 0.5833 || p.v === 0.9748;
+          svg += `<circle data-tip='${tip}' cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${isKey ? 4.5 : 3}" fill="#1d4587" stroke="#fff" stroke-width="1.2"/>`;
+        });
+
+        const px = x(49), py = y(2.06);
+        svg += `<line x1="${px.toFixed(1)}" y1="${(py - 5).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(py - 15).toFixed(1)}" stroke="#6c869c" stroke-width="1"/>`;
+        svg += `<text x="${px.toFixed(1)}" y="${(py - 18).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a1917">年中高位约 $2.06</text>`;
+        svg += `<text x="${(x(96) - 8).toFixed(1)}" y="${(y(0.5833) + 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4587" font-family="monospace">11/30 $0.5833</text>`;
+        svg += `<text x="${(x(100) - 4).toFixed(1)}" y="${(y(0.9748) - 10).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d6f52" font-family="monospace">12/16 $0.9748 (+67%)</text>`;
+
+        svg += `<line x1="${W - 122}" y1="12" x2="${W - 96}" y2="12" stroke="#6c869c" stroke-width="2" stroke-dasharray="5,3"/>`;
+        svg += `<text x="${W - 91}" y="15" font-size="9.2" fill="#6b6860">官方长图估读</text>`;
+        svg += `<line x1="${W - 122}" y1="25" x2="${W - 96}" y2="25" stroke="#1d4587" stroke-width="2.5"/>`;
+        svg += `<text x="${W - 91}" y="28" font-size="9.2" font-weight="600" fill="#1d4587">官方日值</text>`;
+
+        const box = document.getElementById("chart-2f");
+        box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:420px;height:auto;display:block;">${svg}</svg>`;
+        bindTips(box);
+      })();
+
+      /* =========================================================
+         渲染三（核心矛盾）、四（时间表）、五（大厂）、七（日历）
+         ========================================================= */
+      document.getElementById("contra-grid").innerHTML = CONTRADICTIONS.map(c => `
+        <div class="card contra-card">
+          <div>
+            <div class="contra-head">
+              <h3 class="contra-title">${esc(c.title)}</h3>
+              <span class="pill pill-${c.tone}">${esc(c.badge)}</span>
+            </div>
+            <div class="contra-cols">
+              <div class="contra-box bull"><strong>多头实证</strong>${esc(c.bull)}</div>
+              <div class="contra-box bear"><strong>空头反证</strong>${esc(c.bear)}</div>
+            </div>
+          </div>
+          <div class="contra-anchor">${esc(c.anchor)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("tl-card").innerHTML = TIMELINE_GROUPS.map(g => `
+        <div class="tl-group">
+          <div class="tl-group-title">${esc(g.title)}</div>
+          ${g.rows.map(r => `
+            <div class="tl-row">
+              <span class="tl-date">${esc(r.date)}</span>
+              <span class="tl-text">${esc(r.text)}</span>
+              <span class="pill pill-${r.tone}">${esc(r.pill)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+
+      document.getElementById("hyper-tbody").innerHTML = HYPERSCALERS.map(h => `
+        <tr>
+          <td><strong>${esc(h.name)}</strong></td>
+          <td class="mono" style="font-size:12.2px;">${esc(h.capex)}</td>
+          <td>${esc(h.tech)}</td>
+          <td>${esc(h.rev)}</td>
+          <td>${esc(h.fin)}</td>
+          <td><span class="pill pill-${h.tone}">${esc(h.st)}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("cal-grid").innerHTML = CALENDAR.map(c => `
+        <div class="cal-card ${c.cls}">
+          <div>
+            <div class="cal-top">
+              <span class="cal-date">${esc(c.date)}</span>
+              <span class="pill ${c.pill}">重要度：${esc(c.prio)}</span>
+            </div>
+            <div class="cal-title">${esc(c.title)}</div>
+            <div class="cal-body">${esc(c.body)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      /* =========================================================
+         六、高频指标明细库（筛选 + 搜索 + UTF-8 BOM CSV 导出）
+         ========================================================= */
+      let curTier = "all", curQuery = "";
+      function renderIndicators() {
+        const q = curQuery.trim().toLowerCase();
+        const rows = INDICATORS.filter(r => {
+          if (curTier !== "all" && r.group !== curTier) return false;
+          if (q && (r.tier + " " + r.name + " " + r.val + " " + r.chg + " " + r.th + " " + r.st).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        document.getElementById("ind-tbody").innerHTML = rows.length
+          ? rows.map(r => `
+              <tr>
+                <td><span class="pill pill-neu">${esc(r.tier)}</span></td>
+                <td><strong>${esc(r.name)}</strong></td>
+                <td class="mono" style="font-weight:700;color:var(--ink);">${esc(r.val)}</td>
+                <td>${esc(r.chg)}</td>
+                <td style="color:var(--muted);">${esc(r.th)}</td>
+                <td><span class="pill pill-${r.tone}">${esc(r.st)}</span></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px;">无匹配指标，请调整筛选条件或关键词</td></tr>`;
+      }
+      renderIndicators();
+
+      document.querySelectorAll("#ind-tier-btns .btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#ind-tier-btns .btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          curTier = btn.dataset.tier;
+          renderIndicators();
+        });
+      });
+
+      document.getElementById("ind-search").addEventListener("input", e => {
+        curQuery = e.target.value;
+        renderIndicators();
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", () => {
+        try {
+          const headers = ["层级", "指标名称", "最新实盘读数（日期）", "边际变化", "关键警戒/反转阈值", "当前状态"];
+          const lines = [headers.join(",")].concat(INDICATORS.map(r =>
+            [r.tier, r.name, r.val, r.chg, r.th, r.st]
+              .map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")
+          ));
+          navigator.clipboard.writeText(lines.join("\n")).then(
+            () => showToast("已复制 CSV（12 行），可直接粘贴到 Excel"),
+            () => showToast("当前环境不允许写入剪贴板")
+          );
+        } catch (err) {
+          showToast("当前环境不允许写入剪贴板");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
