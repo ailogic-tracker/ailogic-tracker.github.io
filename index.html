@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI逻辑跟踪（每日更新）</title>
-  <meta name="claude:search" content="中文买方研究跟踪页（每日更新），跟踪 AI 基建周期：利率与信用、融资成本、云厂资本开支、存储与 CoWoS 供需、算力租金与 Token 价格。读者可展开四步传导链、悬停查看六张内联 SVG 图表、筛选搜索高频指标表并复制 CSV。暖米白纸质研报风格，类似券商行业跟踪周报或宏观仪表盘。">
+  <meta name="claude:search" content="中文买方研究跟踪页（每日更新），跟踪 AI 基建周期：利率与信用、融资成本、云厂资本开支、存储与 CoWoS 供需、算力租金与 Token 价格。读者先看顶部“日内议题与边际提醒”（当日重要议题的事实、理解、多空看法与待盯信号），再展开四步传导链、悬停查看六张内联 SVG 图表、筛选搜索高频指标表并复制 CSV。暖米白纸质研报风格，类似券商行业跟踪周报或宏观仪表盘。">
   <style>
     /* =========================================================
        100% 复刻 81.5 暖米白纸质研报母版视觉体系
@@ -559,6 +559,29 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    /* =========================================================
+       〇、日内议题与边际提醒
+       ========================================================= */
+    .dg-head { margin-bottom: 14px; }
+    .dg-lead { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.6; margin-bottom: 4px; }
+    .dg-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .dg-toc { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+    @media (max-width: 760px) { .dg-toc { grid-template-columns: 1fr; } }
+    .dg-toc-btn { width: 100%; text-align: left; border: none; background: transparent; padding: 5px 0; font: 13px/1.5 var(--sans); color: var(--ink); cursor: pointer; border-bottom: 1px dashed var(--border); }
+    .dg-toc-btn:hover { color: var(--neu); }
+    .dg-toc-btn b { font-family: var(--mono); color: var(--warn); margin-right: 6px; }
+    .dg-card { display: flex; flex-direction: column; gap: 9px; scroll-margin-top: 80px; }
+    .dg-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .dg-title { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .dg-title b { font-family: var(--mono); color: var(--warn); margin-right: 4px; }
+    .dg-facts { margin: 0; font-size: 12.8px; color: #36342f; line-height: 1.65; }
+    .dg-view { background: var(--parchment); border-left: 3px solid #9c8c72; border-radius: 6px; padding: 8px 11px; font-size: 12.8px; line-height: 1.65; color: #2c2a26; }
+    .dg-watch { font-size: 12.5px; color: var(--neu); background: var(--neu-bg); border: 1px solid var(--neu-bd); border-radius: 6px; padding: 7px 10px; line-height: 1.6; }
+    .dg-card .contra-cols { margin-bottom: 0; }
+    .dg-list { margin: 0; padding-left: 18px; font-size: 12.8px; line-height: 1.7; color: #36342f; }
+    .dg-list li { margin-bottom: 4px; }
+    .dg-list strong { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -569,9 +592,9 @@
       <div>
         <div class="brand-row">
           <span class="brand-title">AI 逻辑跟踪表</span>
-          <span class="ver-badge">v82.7</span>
+          <span class="ver-badge">v82.8</span>
         </div>
-        <div class="meta-line">更新时间：2026-12-21 晚间（框架调整） | 覆盖水位：404K 12/21 07:04 · 调研纪要 12/20 23:56 · 美股 12/18 收盘（周末无交易） | 纯离线买方底稿</div>
+        <div class="meta-line">更新时间：2026-12-21 晚间（新增日内议题栏） | 覆盖水位：404K 12/21 07:04 · 调研纪要 12/20 23:56 · 美股 12/18 收盘（周末无交易） | 纯离线买方底稿</div>
       </div>
       <div class="top-actions">
         <button type="button" class="btn" id="btn-chain-all">全部收起传导链</button>
@@ -583,6 +606,7 @@
   <main class="wrap">
     <!-- 快速章节锚点 -->
     <nav class="quick-nav" aria-label="章节快速导航">
+      <button type="button" class="qnav-btn" data-target="sec-0">〇、日内议题与边际提醒</button>
       <button type="button" class="qnav-btn" data-target="sec-1">一、四步传导链</button>
       <button type="button" class="qnav-btn" data-target="sec-2">二、核心量化图区 (2A–2F)</button>
       <button type="button" class="qnav-btn" data-target="sec-3">三、四组核心矛盾</button>
@@ -599,6 +623,15 @@
 
     <!-- 5 张紧凑 KPI 卡片行 -->
     <div class="grid-5" id="kpi-grid"></div>
+
+    <!-- 〇、日内议题与边际提醒 -->
+    <section id="sec-0">
+      <div class="sec-head">
+        <h2>〇、日内议题与边际提醒</h2>
+        <span class="sec-note">每日先总结再入表 · 议题未必都在框架内 · 观点为研究整理，不构成投资建议</span>
+      </div>
+      <div id="digest-root"></div>
+    </section>
 
     <!-- 一、四步传导链 -->
     <section id="sec-1">
@@ -778,7 +811,7 @@
     <section id="sec-6">
       <div class="sec-head">
         <h2>六、高频指标明细库（三层 19 项实盘指标）</h2>
-        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 82.7 版数据）</span>
+        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 82.8 版数据）</span>
       </div>
       <div class="toolbar">
         <div class="filter-group" id="ind-tier-btns">
@@ -819,13 +852,14 @@
     </section>
 
     <footer>
-      <span>AI 逻辑跟踪表 · 第 82.7 版（2026-12-21 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
+      <span>AI 逻辑跟踪表 · 第 82.8 版（2026-12-21 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
       <span>纯离线单文件机构买方底稿 · 仅作研究跟踪整理，不构成投资建议</span>
     </footer>
 
     <details style="margin-top:18px;font-size:12.5px;color:#36342f;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;">
       <summary style="cursor:pointer;font-weight:600;">本版更新说明与来源</summary>
       <ul style="margin:8px 0 4px;padding-left:18px;line-height:1.7;">
+        <li><strong>v82.8 新增「〇、日内议题与边际提醒」栏（数据同 v82.6）：</strong>每日先把当天最重要的议题写成总结（发生了什么、我的理解、多空看法、边际提醒），再做框架更新；另列“接下来盯住这些信号”与框架外的“题材雷达”。本期议题的来源同下方 v82.6 来源。</li>
         <li><strong>v82.7 框架调整（数据同 v82.6）：</strong>指标库由 18 项增至 19 项——第一层新增“AI 项目借款利率”；“英伟达表外担保敞口”扩为“芯片供应商表外担保敞口（英伟达 / 博通）”；“ERCOT”行扩为“电网并网（ERCOT / PJM）”。博通数据来源：<a href="https://www.nextplatform.com/compute/2026/12/11/the-ai-xpu-business-is-still-accelerating-at-broadcom/5315969">The Next Platform 12/11（业绩会披露 $15 亿 → FY27 末约 $500 亿）</a>、<a href="https://nasdaq.com/articles/broadcoms-ai-financing-could-reach-370-billion-its-not-bad-it-sounds">Nasdaq（首笔交易损失上限 $290 亿）</a>、<a href="https://www.tikr.com/blog/broadcom-sinks-5-5-as-its-43-billion-anthropic-backstop-meets-an-intel-led-chip-rout">TIKR（Anthropic 残值担保约 $430 亿）</a>；404K 早报标题中的 $1,367 亿仍未核实，未采用。</li>
         <li><strong>v82.6 来源：</strong>知识星球·404K Frontier AI 12/19 12:10 – 12/21 07:04 全部帖子（约 170 条，含数据长图；帖内 PDF 无法通过接口读取）；知识星球·调研纪要 12/20 帖子（多为 A 股与非 AI 板块，未入表）。周末无美股交易，10Y、CDS、债券收益率等市场读数沿用 12/18 收盘。</li>
         <li>芯片出口管制立法：随 NDAA 受阻 → <strong>参议院 12/20 一致同意通过 S.6088，众院 12/21 表决</strong>。来源：<a href="https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act">The Next Web</a>、<a href="https://finance.yahoo.com/markets/article/senate-passes-chip-export-control-legislation-sends-package-to-house-162220496.html">Yahoo Finance</a>；知识星球·404K Frontier AI 12/21 00:45、02:06</li>
@@ -851,7 +885,7 @@
       "use strict";
 
       /* =========================================================
-         全量核准数据（第 82.7 版）
+         全量核准数据（第 82.8 版）
          ========================================================= */
       const KPIS = [
         { label: "10Y 美债 / 日央行利率", val: "4.98% / 1.50%", pill: "3M/2Y 加息溢价扩至 42bp", tone: "bad" },
@@ -1069,6 +1103,100 @@
         { date: "2027-01-27 至 1 月底", prio: "极高", cls: "prio-top", pill: "pill-bad", title: "FOMC 议息 + 大云四季报 + 听证会", body: "美联储决议（定价 80%+ 再加 25bp）+ 北美大云 Q4 财报与 2027/28 Capex 官方指引 + 参院传唤英伟达董事长听证会。" }
       ];
 
+      const DIGEST = {
+        "date": "2026-12-21 早间",
+        "window": "覆盖 12/19 午间 – 12/21 早间（周末，美股读数沿用 12/18 收盘）",
+        "lead": "周末没有交易，但边际变化不少：立法时间轴突然提前、项目级融资明显变贵、Token 价格反弹停顿，2028 年资本开支“断崖”之争出现了第一份自下而上的反证。",
+        "topics": [
+          {
+            "title": "芯片出口管制法案突然闯关：参议院一致通过，众院今晚表决",
+            "tag": "监管 · 时间轴提前",
+            "tone": "bad",
+            "facts": "参议院 12/20 以一致同意方式通过 S.6088（整合 AI OVERWATCH、Chip Security、MATCH，据报还含 BLADE 与 ECRA 罚则上调），众院 12/21 按三分之二门槛表决，通过即送总统签署。三法案此前随国防法案受阻，本周初市场普遍以为要拖到下届国会。",
+            "view": "这是三周来出口管制线最大的一次边际变化：行政端（BIS 12/18 新增 47 个实体）、立法端、规则端（“入华变砖”位置验证、OIRA 远程访问规则）同时推进。直接受影响的不是对华直接出货（早已受限），而是东南亚转运与远程算力租用这条灰色通道，以及设备端可能新增的管制范围。",
+            "bull": "多数条款已被预期，BIS 执法已先行；法案主要补齐执法工具与罚则，对大厂 2027 订单的直接冲击有限（美光 CEO 估出口管制等合计只影响需求个位数百分比）。",
+            "bear": "MATCH 若把 TSV、混合键合、热压键合设备纳入管制，设备与先进封装供应链需要重新评估；国会对英伟达与商务部的不信任正在升温，后续规则可能更严。",
+            "watch": "众院票数是否过三分之二；法案最终文本中 MATCH 的设备清单；卢特尼克所说“数周内”出台的芯片位置验证规则。"
+          },
+          {
+            "title": "“便宜钱”退场：项目级借款破 10%，投资级 AI 新债断档六周",
+            "tag": "信用 · 分层加深",
+            "tone": "bad",
+            "facts": "AI 公司年内借款增至约 $6,580 亿（三个月前 $5,680 亿）；美银追踪六周多没有新的投资级 AI 债；TeraWulf 为 Anthropic 20 年租约园区发行 $52.5 亿票据、利率 10.25%（年初同类约 6%）；单 B 级高收益利差 4.21% 为 2025/4 来最宽；贷款方要求 OpenAI 新增信贷期限从 5 年缩到 3 年；Anthropic 拟借约 $170 亿买英伟达芯片，英伟达兜底最高 25% 贬值损失。",
+            "view": "信用不是全面收紧，而是在分层：甲骨文 CDS 从 421bp 峰值回到 349bp、大盘高收益利差 3.46%，强信用主体在修复；但离开大厂资产负债表的项目，融资成本已跳到两位数，资金来源从养老金、保险换成了私募信贷和对冲基金（新发高评级债中对冲基金买入占比 14%，六年前 8%）。风险正一步步挪到英伟达、博通这些供应商身上。",
+            "bull": "甲骨文财报后资金已覆盖到 FY2030、自由现金流缺口收窄，信用通常先于股价转向；大摩、高盛预计 2027 年仍有 $9,400 亿–1 万亿 AI 债务可融到。",
+            "bear": "需要的钱更多、付的利率更高，且越来越依赖供应商兜底；一旦某个项目级借款人出问题，担保会直接回到芯片厂的报表。",
+            "watch": "下一笔投资级 AI 新债何时出现；Anthropic $170 亿借款的定价；单 B 级利差是否继续走阔而大盘平静（背离）。"
+          },
+          {
+            "title": "Token 价格反弹停顿，但企业支出可能正在重新加速",
+            "tag": "需求 · 量价分化",
+            "tone": "warn",
+            "facts": "Silicon Data Token 均价 12/19 为 $0.8879（12/17 为 $0.9453），7 日持平、30 日仍 +25.9%；专有模型 7 日 -3.3%、开放模型 +3.1%。Citadel Securities 据 token 量价估算 12 月企业 AI 支出环比约 +12%，为夏季以来首次明显再加速，并因此首次转向积极。Ramp 数据显示周末 token 用量只有工作日的约 40%。",
+            "view": "11 月底以来的价格反弹主要靠高价新模型的用量占比上升，不是普遍涨价；这条推动力本周停住了。与此同时 GPT-6.3 Astra、Gemini Helium 这类前沿级低价模型在抢量，均价可能回到下行通道，但用量本身仍在涨——对算力需求而言，“量”比“价”更重要。周末用量偏低说明自主运行的智能体还没成为需求主力，这是上行空间也是验证点。",
+            "bull": "企业 AI 支出在停滞四个月后有望重新加速；Arena 研究显示最优单一模型的单任务成本在上升，高端智能有定价权。",
+            "bear": "商品化智能几个月内降价，前沿模型单任务成本差距可达 4 倍，企业多模型路由会持续压低均价；GPU 按需租价出现价格战（Ornn 指数 H200 -22.6%）。",
+            "watch": "Ramp 12 月 AI 指数；专有模型价格能否止跌；周末 token 占比是否开始上升（智能体真正落地的信号）。"
+          },
+          {
+            "title": "存储：美光跌 6.2% 之后，分歧全部压到 2028 年",
+            "tag": "存储 · 近强远弱",
+            "tone": "warn",
+            "facts": "富国、雷蒙德·詹姆斯、摩根大通、大摩四家下调美光目标价（-7% 至 -39%）；美光 CEO 在 CNBC 反驳：HBM 市场 2027 年约 $2,000 亿，27/28 年供应比 2026 年更紧，出口管制等逆风只影响需求个位数。Omdia 把 2027 年 DRAM 均价涨幅预测由 31.5% 上调到 40.9%；摩根大通则预计 2028 年常规 DRAM/NAND 均价约 -10%/-23%。NAND 合约 11 月首次下跌，TrendForce 预计 27Q1 NAND 合约跌、27Q2 全品类跌。",
+            "view": "2027 年的盈利几乎被合同锁定（美光 FY27 约 80% 位元已签约），市场在交易的是 2028 年的周期位置。NAND 已经先转弱，DRAM 还紧；美光营收环比增速 74%→31%→17%→7% 的减速，比绝对水平更受关注。韩国外资连卖 11 天但卖压三天内降了 90%，三星与 SK 海力士自己在大举回购，估值已只有远期 2–3 倍市盈率。",
+            "bull": "HBM 每比特耗晶圆是标准内存 3–4 倍且还在上升，供给难追；客户押金与长约让 2027 年下限清晰；Omdia 上调预测。",
+            "bear": "NAND 先跌、现货 DDR5 较 10 月高点跌约 16%；摩根大通认为存储基本面会比预期更早正常化；美光 HBM 毛利率反而低于其手机业务。",
+            "watch": "1/1 HBM 价格重置；三星 1/8 初步业绩；DDR5 现货能否止跌。"
+          },
+          {
+            "title": "2028 年资本开支“断崖”之争：第一份自下而上的反证",
+            "tag": "周期 · 分歧扩大",
+            "tone": "warn",
+            "facts": "富国银行跟踪 300 多个美国数据中心项目：2027 年新增 26GW、2028 年 38GW（其模型原为 28/31GW），八成已获或待批空气许可。摩根大通称市场把 2028 年定价为 AI 资本开支下滑之年，但证据是增速放缓、绝对额仍增长，超大规模云已承诺超 $3 万亿。另一面：伯恩斯坦称北美 586GW 规划中仅 34% 可信；PJM 警告 2027 年夏季北弗吉尼亚可能对数据中心限电；高盛统计云厂资本开支占经营现金流 2027 年升至约 115%。",
+            "view": "“需求不足”不是 2028 的主要风险，约束在两头：钱（经营现金流已不够、要靠举债）和电（东部电网先到极限）。富国的项目级数字与伯恩斯坦的可信比例直接冲突，这组对照会是未来几个月判断 2028 的核心锚。",
+            "bull": "项目层面的在建与许可数据支持 2028 年继续增长；定制芯片占加速器出货将从约 32% 升至 2027 年约 53%，需求在扩散而非萎缩。",
+            "bear": "摩根大通测算 2028 年 AI 资本开支若下降 10–20%，覆盖芯片股每股收益会减少 30–35%；电力与融资任一卡住，宣布的容量就建不出来。",
+            "watch": "1 月底大云四季报与 2027/28 资本开支指引；PJM 是否发布具体限电安排；伯恩斯坦可信比例是否下修。"
+          },
+          {
+            "title": "Anthropic：今日入指与“屏蔽预训练研究”的政策争议",
+            "tag": "题材 · 框架外",
+            "tone": "neu",
+            "facts": "Anthropic 今日开盘前纳入纳指 100（摩根大通估被动买盘 $187–190 亿、权重约 2.4%），周五收于约 $2.07 万亿市值、为 10 月下旬运行率营收的约 26 倍，成交量是前一日的 4 倍以上，多数被动资金已在周五收盘买入；纳指近 35 次新纳入仅 12 次首日上涨。12/18 公司宣布下一代 Opus 起拒绝协助外部 LLM 预训练研究，黄仁勋、马斯克公开反对，也有观点认为这是国家安全层面的“谢林点”，其他实验室会跟进。",
+            "view": "入指本身是资金流事件，影响以日计；更值得跟踪的是政策那条线：前沿实验室开始主动限制能力外溢，若形成行业惯例或被国家安全部门采纳，“算力多寡决定胜负”的逻辑会被强化，利好拥有最大算力的玩家，也可能招来反垄断关注。",
+            "bull": "企业收入势头强（摩根大通看 2031 年营收超 $1 万亿），单用户收入约为 OpenAI 的 7 倍。",
+            "bear": "估值高、被动买盘已提前完成；开发者反弹与潜在反垄断、监管风险。",
+            "watch": "入指首日承接；OpenAI、谷歌是否跟进类似限制；Anthropic 下一次大型预训练是否如报道推迟。"
+          }
+        ],
+        "signals": [
+          "12/21 周一：众院表决 S.6088；Anthropic 入指首日；标普 7,300 / 7,250 的期权分水岭",
+          "12/23 周三：11 月核心 PCE（预期 3.3%–3.4%）与三季度 GDP 三次估值，检验 1 月加息定价（约 83%）与 10Y 5.0%",
+          "12 月 Ramp AI 指数：验证企业 AI 支出是否如 Citadel 估算重新加速",
+          "1/1：HBM 价格重置，检验美光指引与存储近端景气",
+          "1/8 前后：三星 4Q26 初步业绩",
+          "1 月底：FOMC 议息与大云四季报、2027/28 资本开支指引"
+        ],
+        "radar": [
+          {
+            "name": "国产替代与 A 股映射",
+            "note": "国产卡超节点能否在 2027 年跑通约 5 万亿参数预训练（昇腾 950DT、阿里 V900）；MATCH 若管制 TCB/混合键合，国产设备验证提速。详见本地跟踪文件。"
+          },
+          {
+            "name": "后量子密码（PQC）迁移提前",
+            "note": "微软把关键产品迁移截止从 2029 年提前到 2027 年底，AWS 目标 2027/3 完成公有端点，摩根大通 2027/7 前部分上线；网络安全需求随前沿模型能力上升，纳德拉称其为“对全世界的永久性税收”。"
+          },
+          {
+            "name": "AI 进入通胀数据",
+            "note": "11 月计算机设备 PPI 同比 +29.4%，服务器均价一年涨 51%；有观点认为这是一次性价格台阶而非通胀加速，但 AI 在 PCE 中权重约为 CPI 的 35 倍，令联储更鹰。"
+          },
+          {
+            "name": "OpenAI 自称证明 BSD 猜想",
+            "note": "约 900 页文稿由内部模型生成，尚无独立验证或 Lean 形式化；若属实，是模型能力代际跃迁的又一证据。"
+          }
+        ]
+      };
+
       /* =========================================================
          工具函数与暖米白防溢出 Tooltip
          ========================================================= */
@@ -1120,6 +1248,41 @@
         });
       }
       document.addEventListener("click", () => { tipEl.style.display = "none"; });
+
+
+      /* 〇、日内议题与边际提醒 */
+      document.getElementById("digest-root").innerHTML = `
+        <div class="card dg-head">
+          <div class="dg-lead">${esc(DIGEST.lead)}</div>
+          <div class="dg-meta">${esc(DIGEST.date)} · ${esc(DIGEST.window)}</div>
+          <ol class="dg-toc">${DIGEST.topics.map((t, i) => `<li><button type="button" class="dg-toc-btn" data-target="dg-${i + 1}"><b>${String(i + 1).padStart(2, "0")}</b>${esc(t.title)}</button></li>`).join("")}</ol>
+        </div>
+        <div class="grid-2">${DIGEST.topics.map((t, i) => `
+          <div class="card dg-card" id="dg-${i + 1}">
+            <div class="dg-top"><h3 class="dg-title"><b>${i + 1}/</b>${esc(t.title)}</h3><span class="pill pill-${t.tone}">${esc(t.tag)}</span></div>
+            <p class="dg-facts"><strong>发生了什么：</strong>${esc(t.facts)}</p>
+            <div class="dg-view"><strong>我的理解：</strong>${esc(t.view)}</div>
+            <div class="contra-cols">
+              <div class="contra-box bull"><strong>偏多看法</strong>${esc(t.bull)}</div>
+              <div class="contra-box bear"><strong>偏空看法</strong>${esc(t.bear)}</div>
+            </div>
+            <div class="dg-watch"><strong>边际提醒：</strong>${esc(t.watch)}</div>
+          </div>`).join("")}
+          <div class="card dg-card">
+            <h3 class="dg-title">接下来盯住这些信号</h3>
+            <ol class="dg-list">${DIGEST.signals.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+          </div>
+          <div class="card dg-card">
+            <h3 class="dg-title">题材雷达（框架外，持续跟踪）</h3>
+            <ul class="dg-list">${DIGEST.radar.map(r => `<li><strong>${esc(r.name)}：</strong>${esc(r.note)}</li>`).join("")}</ul>
+          </div>
+        </div>`;
+      document.querySelectorAll(".dg-toc-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.dataset.target);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
 
       document.querySelectorAll(".qnav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
