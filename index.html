@@ -167,6 +167,10 @@
       color: #2c2a26;
     }
     .verdict-banner strong { color: var(--ink); }
+    .vb-lead { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .vb-list { margin: 0; padding: 0; list-style: none; }
+    .vb-list li { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: 13.5px; line-height: 1.6; color: #36342f; }
+    .vb-tag { flex: none; margin-top: 2px; padding: 0 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; line-height: 19px; color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-bd); }
 
     .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -592,9 +596,9 @@
       <div>
         <div class="brand-row">
           <span class="brand-title">AI 逻辑跟踪表</span>
-          <span class="ver-badge">v82.8</span>
+          <span class="ver-badge">v82.9</span>
         </div>
-        <div class="meta-line">更新时间：2026-12-21 晚间（新增日内议题栏） | 覆盖水位：404K 12/21 07:04 · 调研纪要 12/20 23:56 · 美股 12/18 收盘（周末无交易） | 纯离线买方底稿</div>
+        <div class="meta-line">更新时间：2026-12-21 晚间（结论横幅改版） | 覆盖水位：404K 12/21 07:04 · 调研纪要 12/20 23:56 · 美股 12/18 收盘（周末无交易） | 纯离线买方底稿</div>
       </div>
       <div class="top-actions">
         <button type="button" class="btn" id="btn-chain-all">全部收起传导链</button>
@@ -618,7 +622,13 @@
 
     <!-- 核心结论横幅 -->
     <div class="verdict-banner">
-      <strong>核心结论：</strong>周末无美股交易，市场读数沿用 12/18 收盘（10Y <strong>4.98%</strong>，1 月加息定价升至约 83%、3 月前至少再加一次约 95%）；本期边际变化集中在融资成本、立法与近端价格三处。融资端，“便宜钱”退场的证据增多：AI 公司年内借款增至约 <strong>$6,580 亿</strong>（三个月前 $5,680 亿），美银追踪六周多未见新的投资级 AI 债，TeraWulf 为 Anthropic 租用的肯塔基园区发行 $52.5 亿票据、利率 <strong>10.25%</strong>（年初 AI 数据中心借款约 6%），单 B 级高收益利差升至 4.21%、为 2025/4 以来最宽，贷款方要求 OpenAI 新增信贷期限由 5 年缩至 3 年；同期甲骨文 5Y CDS 仍在 349bp 修复区，信用分化而非全面收紧。立法端：参议院 12/20 一致同意通过芯片出口管制一揽子法案 <strong>S.6088</strong>（整合 AI OVERWATCH、Chip Security、MATCH），众议院 <strong>12/21 周一</strong>按三分之二门槛表决，时间轴由“随 NDAA 受阻”重新提前；PJM 警告 2027 年夏季北弗吉尼亚或对数据中心有序限电。价格端：Token 均价由 $0.9453 回落至 <strong>$0.8879</strong>（12/19，7 日持平），GPU 租金 B300 $8.97 / B200 $7.54 横盘，近端反弹斜率归零；远端分歧扩大：Omdia 把 2027 年 DRAM 均价涨幅预测由 31.5% 上调至 40.9%，富国银行自下而上跟踪的 2028 年美国数据中心新增 38GW 高于 2027 年的 26GW，摩根大通则预计 2028 年常规 DRAM/NAND 均价分别下跌约 10%/23%。
+      <div class="vb-lead">核心结论：信用分层、立法提速、近端价格停顿，2028 分歧扩大。</div>
+      <ul class="vb-list">
+        <li><span class="vb-tag">融资</span><span>项目级借款利率升至 10.25%，投资级 AI 新债断档六周；甲骨文 CDS 仍在修复，分层而非全面收紧</span></li>
+        <li><span class="vb-tag">立法</span><span>参议院一致通过芯片出口管制法案 S.6088，众院 12/21 表决</span></li>
+        <li><span class="vb-tag">价格</span><span>Token 均价回落至 $0.8879、7 日持平，GPU 租金横盘</span></li>
+        <li><span class="vb-tag">远期</span><span>2028 分歧：富国银行看美国新增 38GW，摩根大通看存储均价跌 10%–23%</span></li>
+      </ul>
     </div>
 
     <!-- 5 张紧凑 KPI 卡片行 -->
@@ -811,7 +821,7 @@
     <section id="sec-6">
       <div class="sec-head">
         <h2>六、高频指标明细库（三层 19 项实盘指标）</h2>
-        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 82.8 版数据）</span>
+        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 82.9 版数据）</span>
       </div>
       <div class="toolbar">
         <div class="filter-group" id="ind-tier-btns">
@@ -852,13 +862,14 @@
     </section>
 
     <footer>
-      <span>AI 逻辑跟踪表 · 第 82.8 版（2026-12-21 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
+      <span>AI 逻辑跟踪表 · 第 82.9 版（2026-12-21 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
       <span>纯离线单文件机构买方底稿 · 仅作研究跟踪整理，不构成投资建议</span>
     </footer>
 
     <details style="margin-top:18px;font-size:12.5px;color:#36342f;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;">
       <summary style="cursor:pointer;font-weight:600;">本版更新说明与来源</summary>
       <ul style="margin:8px 0 4px;padding-left:18px;line-height:1.7;">
+        <li><strong>v82.9 结论横幅改版（数据同 v82.6）：</strong>核心结论改为“一句总判断 + 四条短行”，每条以领域标签开头、只留一个关键数字；〇栏开头不再重复总判断，直接从议题目录开始。</li>
         <li><strong>v82.8 新增「〇、日内议题与边际提醒」栏（数据同 v82.6）：</strong>每日先把当天最重要的议题写成总结（发生了什么、我的理解、多空看法、边际提醒），再做框架更新；另列“接下来盯住这些信号”与框架外的“题材雷达”。本期议题的来源同下方 v82.6 来源。</li>
         <li><strong>v82.7 框架调整（数据同 v82.6）：</strong>指标库由 18 项增至 19 项——第一层新增“AI 项目借款利率”；“英伟达表外担保敞口”扩为“芯片供应商表外担保敞口（英伟达 / 博通）”；“ERCOT”行扩为“电网并网（ERCOT / PJM）”。博通数据来源：<a href="https://www.nextplatform.com/compute/2026/12/11/the-ai-xpu-business-is-still-accelerating-at-broadcom/5315969">The Next Platform 12/11（业绩会披露 $15 亿 → FY27 末约 $500 亿）</a>、<a href="https://nasdaq.com/articles/broadcoms-ai-financing-could-reach-370-billion-its-not-bad-it-sounds">Nasdaq（首笔交易损失上限 $290 亿）</a>、<a href="https://www.tikr.com/blog/broadcom-sinks-5-5-as-its-43-billion-anthropic-backstop-meets-an-intel-led-chip-rout">TIKR（Anthropic 残值担保约 $430 亿）</a>；404K 早报标题中的 $1,367 亿仍未核实，未采用。</li>
         <li><strong>v82.6 来源：</strong>知识星球·404K Frontier AI 12/19 12:10 – 12/21 07:04 全部帖子（约 170 条，含数据长图；帖内 PDF 无法通过接口读取）；知识星球·调研纪要 12/20 帖子（多为 A 股与非 AI 板块，未入表）。周末无美股交易，10Y、CDS、债券收益率等市场读数沿用 12/18 收盘。</li>
@@ -885,7 +896,7 @@
       "use strict";
 
       /* =========================================================
-         全量核准数据（第 82.8 版）
+         全量核准数据（第 82.9 版）
          ========================================================= */
       const KPIS = [
         { label: "10Y 美债 / 日央行利率", val: "4.98% / 1.50%", pill: "3M/2Y 加息溢价扩至 42bp", tone: "bad" },
@@ -1253,7 +1264,6 @@
       /* 〇、日内议题与边际提醒 */
       document.getElementById("digest-root").innerHTML = `
         <div class="card dg-head">
-          <div class="dg-lead">${esc(DIGEST.lead)}</div>
           <div class="dg-meta">${esc(DIGEST.date)} · ${esc(DIGEST.window)}</div>
           <ol class="dg-toc">${DIGEST.topics.map((t, i) => `<li><button type="button" class="dg-toc-btn" data-target="dg-${i + 1}"><b>${String(i + 1).padStart(2, "0")}</b>${esc(t.title)}</button></li>`).join("")}</ol>
         </div>
