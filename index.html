@@ -604,7 +604,7 @@
         <nav class="page-tabs" aria-label="页面切换"><span aria-current="page">AI 逻辑</span><a href="https://ailogic-tracker.github.io/insight/">机构核心</a><a href="https://ailogic-tracker.github.io/ashare/">国产替代</a></nav>
         <div class="brand-row">
           <span class="brand-title">AI 逻辑跟踪表</span>
-          <span class="ver-badge">v83.9</span>
+          <span class="ver-badge">v84.0</span>
         </div>
         <div class="meta-line">更新时间：2026-12-22 晚间 | 覆盖水位：404K 12/22 23:27 · 调研纪要 12/22 23:23 · 180K 12/22 08:28 · 美股 12/21 收盘（12/22 尚在交易，仅引用盘中读数；CDS 与租户债沿用上次读数） | 纯离线买方底稿</div>
       </div>
@@ -827,15 +827,15 @@
     <!-- 六、高频指标明细库 -->
     <section id="sec-6">
       <div class="sec-head">
-        <h2>六、高频指标明细库（三层 19 项实盘指标）</h2>
-        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 83.9 版数据）</span>
+        <h2>六、高频指标明细库（三层 21 项实盘指标）</h2>
+        <span class="sec-note">支持层级筛选、关键词实时检索与 CSV 一键复制（第 84.0 版数据）</span>
       </div>
       <div class="toolbar">
         <div class="filter-group" id="ind-tier-btns">
-          <button type="button" class="btn active" data-tier="all">全部 (19)</button>
+          <button type="button" class="btn active" data-tier="all">全部 (21)</button>
           <button type="button" class="btn" data-tier="第一层">第一层 · 宏观与信用 (10)</button>
-          <button type="button" class="btn" data-tier="第二层">第二层 · 算力与需求 (4)</button>
-          <button type="button" class="btn" data-tier="第三层">第三层 · 瓶颈与估值 (5)</button>
+          <button type="button" class="btn" data-tier="第二层">第二层 · 算力与需求 (5)</button>
+          <button type="button" class="btn" data-tier="第三层">第三层 · 瓶颈与估值 (6)</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex:1 1 260px;justify-content:flex-end;">
           <input type="search" id="ind-search" class="search-box" placeholder="搜索指标名、读数、边际变化或阈值…">
@@ -869,13 +869,14 @@
     </section>
 
     <footer>
-      <span>AI 逻辑跟踪表 · 第 83.9 版（2026-12-22 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
+      <span>AI 逻辑跟踪表 · 第 84.0 版（2026-12-22 晚间 · 81.5 暖米白纸质母版结构对齐版）</span>
       <span>纯离线单文件机构买方底稿 · 仅作研究跟踪整理，不构成投资建议</span>
     </footer>
 
     <details style="margin-top:18px;font-size:12.5px;color:#36342f;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;">
       <summary style="cursor:pointer;font-weight:600;">本版更新说明与来源</summary>
       <ul style="margin:8px 0 4px;padding-left:18px;line-height:1.7;">
+        <li><strong>v84.0 指标库调整（19 → 21 项）：</strong>“Ramp 企业 AI 支出”由用量行拆出单列：<a href="https://ramp.com/data/ai-index">Ramp AI Index</a>；新增“东南亚 AI 服务器交付”：知识星球·404K 12/12 09:00（转述摩根大通）、12/22 09:10、15:07，<a href="https://investinglive.com/stocks/taiwan-ai-server-makers-pause-shipments-to-5-markets-but-deny-nvidia-ordered-it/">investingLive</a>，<a href="https://www.trendforce.com/presscenter/news/20261204-13338.html">TrendForce 12/4</a>；GPU 租金行补充信用含义。其余读数未变。</li>
         <li><strong>v83.9 更正：</strong>五家大厂表中甲骨文须退还的客户预付款原误写为 $133B，实为 $13.3B（133 亿美元）。来源：<a href="https://www.silicon.co.uk/cloud/ai/oracle-refund-ai-632722">Silicon UK</a>；知识星球·404K 12/16 10:25。</li>
         <li><strong>v83.8 来源：</strong>知识星球·404K Frontier AI 12/22 07:04 – 23:27 全部帖子（帖内 PDF 无法通过接口读取，只用帖内摘要）；知识星球·调研纪要 12/21 23:37 – 12/22 23:23；知识星球·180K 12/22；进门财经 12/22；公众号·傅里叶的猫、第四维的梦想 12/22。</li>
         <li>存储：DDR5 16Gb $51.33（12/18）→ <strong>$50.17（12/22）</strong>，30 日 -16.2% → <strong>-17.3%</strong>；TrendForce 2027 年 DRAM 由持续偏紧改为<strong>轻微供过于求</strong>：知识星球·404K 12/22 14:37、21:00，调研纪要 12/22 23:23，公众号·财联社 12/22；此前口径：<a href="https://iconnect007.com/article/152544/dram-contract-prices-face-2028-decline-risks-amid-supply-chain-caution/152541/ein">TrendForce 11/30</a></li>
@@ -1085,14 +1086,16 @@
         { tier: "第一层 · 宏观与信用", group: "第一层", name: "AI 公司表外承诺总量 (欧央行口径)", val: "表外承诺及担保约 $4.8 万亿 / 表内负债约 $2 万亿 (截至 11/30 披露)", chg: "新增常驻跟踪；表外承诺一年增至三倍以上，表内负债增超 50%（谷歌/Meta/Anthropic/微软/亚马逊/甲骨文/英伟达/博通）", th: "下次披露继续大幅扩张或出现首笔担保代偿", st: "警戒", tone: "bad" },
         { tier: "第一层 · 宏观与信用", group: "第一层", name: "美国高收益债利差 (大盘)", val: "3.46% (12/17)；ICE 口径 3.65% (12/18)", chg: "ICE 口径 12/15 高点 3.91% → 3.65%，单 B 级 4.37% → 4.09%；Caa 级利差约 12 个百分点，接近 2020 年以来最宽；数据中心高收益债利差由 6 月 +260bp 走阔至 +585bp、较指数宽约 185bp", th: "重回年内高点（原口径 3.82%；ICE 口径 3.91%），或大盘走阔而 AI 信用独自平静（背离）", st: "分化", tone: "warn" },
         { tier: "第一层 · 宏观与信用", group: "第一层", name: "AI 项目借款利率 (新云 / 开发商 / 前矿企)", val: "TeraWulf $52.5 亿票据票息 10.25% / 综合收益率 10.9% (12/18 定价) / 年初约 6%", chg: "谷歌担保下仍创 10.9% 纪录（彭博）；Hut 8 两座园区债券 6.95% / 7.75%（4 月约 6.1%）；SpaceX 11 月结构化票据 7.7%–8.8%；甲骨文长债 8%（11 月）；美银：六周多无新投资级 AI 债", th: "项目级利率继续上行，或投资级断档延续而甲骨文 CDS 同步回升（分层转为全面收紧）", st: "警戒", tone: "bad" },
-        { tier: "第二层 · 算力与需求", group: "第二层", name: "GPU 综合租金 (B300 / B200 / H100)", val: "$8.65 / $7.57 / $3.19 (12/21)", chg: "B300 单日 -3.6%；7 日 -4.5% / +0.3% / -0.3%；30 日 +14.0% / +9.1% / +3.2%；H200 $3.74", th: "B200 < $5.50 远期锚 / $3.00 盈亏线", st: "高位回落", tone: "warn" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "GPU 综合租金 (B300 / B200 / H100)", val: "$8.65 / $7.57 / $3.19 (12/21)", chg: "B300 单日 -3.6%；7 日 -4.5% / +0.3% / -0.3%；30 日 +14.0% / +9.1% / +3.2%；H200 $3.74", th: "B200 < $5.50 远期锚 / $3.00 盈亏线；信用含义：芯片抵押融资靠租金还款，B300 30 日变化转负即视为抵押品走弱", st: "高位回落", tone: "warn" },
         { tier: "第二层 · 算力与需求", group: "第二层", name: "Silicon Data Token 均价 (SDLLMTK)", val: "$0.8758 / 百万 (12/20)", chg: "7 日 -3.1%，30 日 +28.9%；较 12/16 高点 $0.9748 回落约 10%；专有模型 7 日 -0.9%；Ornn 口径 12 月同期 -6%（样本差异）", th: "≥$3 高价模型占比回落", st: "回落", tone: "warn" },
-        { tier: "第二层 · 算力与需求", group: "第二层", name: "Ramp 企业 Token 指数", val: "280.6 (12/18)；用量 +10.4% / 支出 +0.6%（较上月同周）", chg: "周环比 +1.4%（前一周 +4.4%）；每百万 Token 混合价 $0.45 → $0.40；Anthropic 用量占比 55.3%、支出占比 56.5%，OpenAI 42.1% / 38.8%", th: "企业周度用量连续转负", st: "量价背离", tone: "warn" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "Ramp 企业 Token 用量", val: "280.6 (12/18)；较上月同周 +10.4%", chg: "周环比 +1.4%（前一周 +4.4%）；用量占比 Anthropic 55.3%、OpenAI 42.1%", th: "企业周度用量连续转负", st: "增速放缓", tone: "warn" },
+        { tier: "第二层 · 算力与需求", group: "第二层", name: "Ramp 企业 AI 支出", val: "较上月同周 +0.6% (12/18 当周)", chg: "新增常驻跟踪；同期用量 +10.4%，OpenAI 与 Anthropic 合计每百万 Token 混合价 $0.45 → $0.40；支出占比 Anthropic 56.5%、OpenAI 38.8%；不含大型直签合同", th: "1 月预算重置后月增幅回到 5% 以上为改善；转负则为需求走弱", st: "停滞", tone: "bad" },
         { tier: "第二层 · 算力与需求", group: "第二层", name: "算力租赁合同可撤销性 (Evercore·SpaceX 算力)", val: "2027 年底 10GW 容量中仅 1.36GW 已签约 (12/19)；Nscale：Anthropic 设 2 月融资期限 (12/21)", chg: "首个带日期的解约触发点：Nscale 未在 2 月前落实融资与芯片采购，Anthropic 可终止约 $450 亿合同（约占其未来营收 40%）；大合同均可提前 90 天取消；Anthropic 完全退出 EBITDA -19%，价格重置至 $25/W 则 -32%", th: "2027/4、6 月首批退出窗口出现大客户退租或重新议价", st: "观察", tone: "warn" },
         { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "存储现货 vs 合约 (TLC / DDR5 / 美光 GM)", val: "TLC 60 日 -50.2% / DDR5 $50.17 (12/22) / GM 87%", chg: "DDR5 16Gb 现货 7 日 -5.7%、30 日 -17.3%，32GB RDIMM 60 日 -39.6%；TrendForce 把 2027 年 DRAM 改判为轻微供过于求；DDR4 现货溢价 186% → 12%；韩国 12/1–20 DRAM 出口单价同比 +385%；花旗：2 月季 DRAM +3%、NAND -8%，27Q2 DRAM -3%；Omdia 上调 2027 DRAM 均价至 +40.9%，JPM 看 2028 常规 DRAM/NAND -10%/-23%；据报阿里、字节、腾讯寻求重谈三星/SK 海力士长约（待验证）", th: "毛利破 85% 或合约全面转负", st: "分化", tone: "warn" },
         { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "JPM CoWoS 需求修正 (26–28E)", val: "-4% / -5% / -6% (12/18)", chg: "2025Q1 来首次下调（NV -11% / OSAT -29%）", th: "2028 供需平衡后产能滑坡", st: "警戒", tone: "warn" },
         { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "电网并网 (ERCOT / PJM)", val: "ERCOT 72.8GW 基荷 / 107.3GW 延至 27/10/8 (12/17)；PJM 近 47GW 获批电源未上线 (12/21)", chg: "ERCOT 95% 过审；PJM 警告 2027 夏季北弗吉尼亚或对数据中心有序限电，7 月拍卖短缺 6.8GW、拟取消明年 5 月拍卖", th: "ERCOT 延迟 >6 月触发退租 / PJM 发布限电安排", st: "警戒", tone: "bad" },
         { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "北美规划数据中心容量可信度 (伯恩斯坦)", val: "586GW 中 34%（约 199GW）可信 / 运营中约 58GW (12/19)", chg: "新云与前矿企在线 <5GW vs 宣布 >60GW；Nscale 8GW 园区停工；对照：富国银行项目级跟踪 2027/28 年美国新增 26GW/38GW，华泰计入融资与政策约束后为 23GW/28GW；PJM 警告北弗吉尼亚 2027 夏季或限电", th: "可信比例下修或大型园区停工增多", st: "警戒", tone: "warn" },
+        { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "东南亚 AI 服务器交付", val: "东南亚四国及巴西自 11 月下旬起暂停出货；12 月全面放缓，或延至 2027 年一季度末 (12/22)", chg: "新增常驻跟踪；台湾零部件厂 1 月营收最坏情形最多 10% 有风险；口径为推迟而非取消，部分订单转往美欧；摩根大通：大型代工厂影响有限，华硕敞口最大（亚洲新云约占其服务器营收 40%）；TrendForce 12/4 将 2027 年 AI 服务器出货增速由 36% 下调至近 30%", th: "推迟转为取消，或服务器厂计提库存减记；许可获批、恢复出货则解除", st: "受阻", tone: "bad" },
         { tier: "第三层 · 瓶颈与估值", group: "第三层", name: "SPX 净 GEX / NAAIM 主动仓位", val: "-$50 亿 (12/18 创纪录) / 47.13", chg: "若标普守在 7,250 附近，负伽马或扩至 -$100 亿；7,250 附近 5.2 万张看跌（含摩根大通领口）12/31 到期", th: "7,250 / 7,300 失守", st: "观察", tone: "neu" }
       ];
 
@@ -1905,7 +1908,7 @@
               .map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")
           ));
           navigator.clipboard.writeText(lines.join("\n")).then(
-            () => showToast("已复制 CSV（19 行），可直接粘贴到 Excel"),
+            () => showToast("已复制 CSV（21 行），可直接粘贴到 Excel"),
             () => showToast("当前环境不允许写入剪贴板")
           );
         } catch (err) {
